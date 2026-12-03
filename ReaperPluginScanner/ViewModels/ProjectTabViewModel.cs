@@ -26,6 +26,18 @@ public partial class ProjectTabViewModel : ViewModelBase
     public ProjectTabViewModel(ProjectScanResult result)
     {
         _result = result;
+        OnPropertyChanged(nameof(ProjectName));
+        OnPropertyChanged(nameof(ProjectPath));
+        OnPropertyChanged(nameof(ProjectDirectory));
+        OnPropertyChanged(nameof(Mode));
+        OnPropertyChanged(nameof(MainPluginCount));
+        OnPropertyChanged(nameof(JsPluginCount));
+        OnPropertyChanged(nameof(RepoCount));
+        OnPropertyChanged(nameof(MarkerCount));
+        OnPropertyChanged(nameof(MainPlugins));
+        OnPropertyChanged(nameof(JsPlugins));
+        OnPropertyChanged(nameof(ReaPackRepos));
+        OnPropertyChanged(nameof(ActionMarkers));
     }
 
     public void Update(ProjectScanResult result)

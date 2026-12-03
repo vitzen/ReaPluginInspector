@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ReaperPluginScanner.Models;
@@ -93,10 +94,10 @@ public partial class MainWindowViewModel : ViewModelBase
         IsScanning = true;
         StatusMessage = $"Сканирование: {Path.GetFileName(filePath)}";
 
-        await Task.Run(() =>
+        try
         {
             var mode = SelectedScanMode == "Все плагины" ? ScanMode.AllPlugins : ScanMode.OnlyJsPlugins;
-            var result = _rppParser.Parse(filePath, mode);
+            var result = await Task.Run(() => _rppParser.Parse(filePath, mode));
 
             var jsPaths = result.JsPlugins.Select(p => p.Path).Where(p => !string.IsNullOrEmpty(p));
             var repos = _reaperPackResolver.ResolveAll(jsPaths).ToList();
@@ -106,22 +107,25 @@ public partial class MainWindowViewModel : ViewModelBase
                     result.ReaPackRepos.Add(repo);
             }
 
-            return result;
-        }).ContinueWith(t =>
-        {
-            if (t.IsCompletedSuccessfully)
+            Dispatcher.UIThread.Post(() =>
             {
-                var vm = new ProjectTabViewModel(t.Result);
+                var vm = new ProjectTabViewModel(result);
                 Projects.Add(vm);
                 SelectedProject = vm;
                 StatusMessage = $"Добавлен проект: {vm.ProjectName}";
-            }
-            else
+            });
+        }
+        catch (Exception ex)
+        {
+            Dispatcher.UIThread.Post(() =>
             {
-                StatusMessage = $"Ошибка сканирования: {t.Exception?.InnerException?.Message}";
-            }
-            IsScanning = false;
-        }, TaskScheduler.FromCurrentSynchronizationContext());
+                StatusMessage = $"Ошибка сканирования: {ex.Message}";
+            });
+        }
+        finally
+        {
+            Dispatcher.UIThread.Post(() => IsScanning = false);
+        }
     }
 
     [RelayCommand]

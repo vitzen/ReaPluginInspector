@@ -1,0 +1,97 @@
+## ====================================================================
+## ОПТИМИЗИРОВАННЫЙ .GITIGNORE ДЛЯ .NET (C#) & JETBRAINS RIDER / VS
+## ====================================================================
+
+# Папки сборки и результаты компиляции
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+bld/
+[Ll]og/
+
+# Файлы пользовательских настроек (личные, не для репозитория)
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Настройки сред разработки (IDE)
+.vs/
+.idea/
+*.sln.iml
+.mesh/
+.kilo/
+.proxyai/
+PROJECT_STRUCTURE.md
+WINDOWS_BUILD_RELEASE.md
+
+# Сборка и вспомогательные скрипты (локальные/не для публикации)
+build-release.sh
+build-release.sh.backup
+build-dmg.sh
+tools/
+YTVideoDownloader.Tests/
+*.wxs
+
+# Конфигурация VS Code (сохраняем общие настройки команды, скрываем остальное)
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# NuGet пакеты (восстанавливаются автоматически)
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+
+# Локальные файлы конфигурации и секреты (чтобы случайно не слить пароли)
+appsettings.Development.json
+appsettings.Local.json
+*.pubxml
+*.azurePubxml
+PublishScripts/
+
+# Временные файлы операционных систем
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Artifacts directory
+artifacts/
+
+# ====================================================================
+# ДОПОЛНИТЕЛЬНО: DOCKER, СЕРВЕРЫ И ЛОКАЛЬНЫЕ БАЗЫ ДАННЫХ
+# ====================================================================
+
+# Локальные файлы Docker
+.dockerignore
+# Раскомментируйте строку ниже, если не хотите пушить настройки docker-compose:
+# docker-compose.override.yml
+
+# Локальные базы данных (SQL Server / SQLite)
+*.mdf
+*.ldf
+*.ndf
+*.db
+*.sqlite
+*.sqlite3
+
+# Сертификаты безопасности (Strong Name и SSL)
+*.pfx
+*.snk
+
+# Build output for installers
+publish/
+
+# Local project log (not for GitHub)
+PROJECT.md

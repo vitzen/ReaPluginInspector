@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using ReaperPluginScanner.Models;
 using ReaperPluginScanner.Services.Interfaces;
+using System.Runtime.InteropServices;
 
 namespace ReaperPluginScanner.Services;
 
@@ -11,13 +12,16 @@ public sealed class ReaPackResolverService : IReaPackResolverService
     private readonly Dictionary<string, ReaPackRepoInfo> _reposBySource = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, ReaPackRepoInfo> _reposByRoot = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, ReaPackRepoInfo> _reposByFileName = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, ReaPackRepoInfo> _reposByFileNameNoExt = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, ReaPackRepoInfo> _reposByName = new(StringComparer.OrdinalIgnoreCase);
+    private string? _reaperResourcePath;
     private bool _initialized;
 
     public void Initialize(string reaperResourcePath)
     {
         if (_initialized) return;
         _initialized = true;
+        _reaperResourcePath = reaperResourcePath;
 
         var reaperPackDir = System.IO.Path.Combine(reaperResourcePath, "ReaPack");
         var iniPath = System.IO.Path.Combine(reaperResourcePath, "reapack.ini");
@@ -35,6 +39,9 @@ public sealed class ReaPackResolverService : IReaPackResolverService
                 catch { /* пропускаем битые индексы */ }
             }
         }
+
+        // Индексируем физические файлы .jsfx в папке Effects и ReaPack
+        IndexJsxFiles(reaperResourcePath);
     }
 
     public IReadOnlyDictionary<string, ReaPackRepoInfo> GetAllRepos() => _reposByName;
@@ -59,10 +66,105 @@ public sealed class ReaPackResolverService : IReaPackResolverService
         if (fileName != null && _reposByFileName.TryGetValue(fileName, out var repoByFile))
             return repoByFile;
 
+        // Уровень 3b: совпадение по имени файла без расширения
+        var fileNameNoExt = System.IO.Path.GetFileNameWithoutExtension(normalized);
+        if (fileNameNoExt != null && _reposByFileNameNoExt.TryGetValue(fileNameNoExt, out var repoByFileNoExt))
+            return repoByFileNoExt;
+
         // Уровень 4: чтение URL из заголовка .jsfx файла (как в Lua-скрипте extract_url_from_file)
-        var fallbackUrl = ExtractUrlFromFile(jsfxPath);
-        if (fallbackUrl != null)
-            return new ReaPackRepoInfo { Name = "Указано в файле", IndexUrl = fallbackUrl };
+        var physicalPath = FindPhysicalJsxFile(normalized);
+        if (physicalPath != null)
+        {
+            var fallbackUrl = ExtractUrlFromFile(physicalPath);
+            if (fallbackUrl != null)
+                return new ReaPackRepoInfo { Name = "Указано в файле", IndexUrl = fallbackUrl };
+        }
+
+        return null;
+    }
+
+    private void IndexJsxFiles(string? reaperResourcePath)
+    {
+        if (string.IsNullOrEmpty(reaperResourcePath)) return;
+
+        var searchDirs = new List<string>
+        {
+            System.IO.Path.Combine(reaperResourcePath, "Effects"),
+            System.IO.Path.Combine(reaperResourcePath, "ReaPack"),
+        };
+
+        foreach (var dir in searchDirs)
+        {
+            if (!System.IO.Directory.Exists(dir)) continue;
+            try
+            {
+                foreach (var file in System.IO.Directory.GetFiles(dir, "*.jsfx", System.IO.SearchOption.AllDirectories))
+                {
+                    var fileName = System.IO.Path.GetFileName(file);
+                    var fileNameNoExt = System.IO.Path.GetFileNameWithoutExtension(file);
+                    var relativePath = NormalizePath(System.IO.Path.GetRelativePath(reaperResourcePath, file));
+
+                    // Ищем репозиторий для этого файла по путям в кэше
+                    ReaPackRepoInfo? foundRepo = null;
+                    if (_reposBySource.TryGetValue(relativePath, out var repoBySource))
+                        foundRepo = repoBySource;
+                    else
+                    {
+                        var root = GetRootFolder(relativePath);
+                        if (root != null && _reposByRoot.TryGetValue(root, out var repoByRoot))
+                            foundRepo = repoByRoot;
+                    }
+
+                    if (foundRepo != null)
+                    {
+                        if (!_reposByFileName.ContainsKey(fileName))
+                            _reposByFileName[fileName] = foundRepo;
+                        if (!_reposByFileNameNoExt.ContainsKey(fileNameNoExt))
+                            _reposByFileNameNoExt[fileNameNoExt] = foundRepo;
+                    }
+                }
+            }
+            catch { /* игнорируем ошибки индексации */ }
+        }
+    }
+
+    private string? FindPhysicalJsxFile(string jsfxPath)
+    {
+        // Если файл существует по указанному пути, возвращаем его
+        if (System.IO.File.Exists(jsfxPath))
+            return jsfxPath;
+
+        // Если путь не содержит расширения, попробуем добавить .jsfx
+        if (!jsfxPath.EndsWith(".jsfx", StringComparison.OrdinalIgnoreCase) &&
+            System.IO.File.Exists(jsfxPath + ".jsfx"))
+            return jsfxPath + ".jsfx";
+
+        // Если есть путь к ресурсам REAPER, поищем в папке Effects
+        if (!string.IsNullOrEmpty(_reaperResourcePath))
+        {
+            var effectsDir = System.IO.Path.Combine(_reaperResourcePath, "Effects");
+            if (System.IO.Directory.Exists(effectsDir))
+            {
+                // Прямой путь
+                var fullPath = System.IO.Path.Combine(effectsDir, jsfxPath);
+                if (System.IO.File.Exists(fullPath)) return fullPath;
+
+                // С добавлением .jsfx
+                var fullPathWithExt = System.IO.Path.Combine(effectsDir, jsfxPath + ".jsfx");
+                if (System.IO.File.Exists(fullPathWithExt)) return fullPathWithExt;
+
+                // Рекурсивный поиск по имени файла
+                var fileName = System.IO.Path.GetFileName(jsfxPath);
+                if (fileName != null)
+                {
+                    foreach (var file in System.IO.Directory.GetFiles(effectsDir, fileName, System.IO.SearchOption.AllDirectories))
+                        return file;
+                    // С расширением .jsfx
+                    foreach (var file in System.IO.Directory.GetFiles(effectsDir, fileName + ".jsfx", System.IO.SearchOption.AllDirectories))
+                        return file;
+                }
+            }
+        }
 
         return null;
     }

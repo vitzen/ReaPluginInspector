@@ -319,10 +319,6 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             _reposByName[indexName] = repo;
     }
 
-        if (!_reposByName.ContainsKey(indexName))
-            _reposByName[indexName] = repo;
-    }
-
     private static string? ExtractRelativePathFromUrl(string url)
     {
         try

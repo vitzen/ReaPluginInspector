@@ -1,19 +1,26 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using ReaperPluginScanner.Views;
 
 namespace ReaperPluginScanner;
 
 public partial class App : Application
 {
-    public App()
-    {
-        ApplicationLifetime = new ClassicDesktopStyleApplicationLifetime();
-    }
-
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+    }
+
+    public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is ClassicDesktopStyleApplicationLifetime desktop)
+        {
+            desktop.MainWindow = new MainWindow();
+            desktop.MainWindow.Show();
+            desktop.MainWindow.Activate();
+        }
+        base.OnFrameworkInitializationCompleted();
     }
 
     public static AppBuilder BuildAvaloniaApp()

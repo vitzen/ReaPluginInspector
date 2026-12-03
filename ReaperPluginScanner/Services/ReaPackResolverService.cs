@@ -282,6 +282,13 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             var sourceName = source.Attribute("name")?.Value;
             if (sourceName == null) continue;
 
+            // Извлекаем URL из текстового содержимого <source> (как в Lua-скрипте)
+            var sourceUrl = source.Value?.Trim();
+            if (!string.IsNullOrEmpty(sourceUrl) && Uri.IsWellFormedUriString(sourceUrl, UriKind.Absolute))
+            {
+                repo.IndexUrl = sourceUrl;
+            }
+
             var normalized = NormalizePath(sourceName);
             repo.Sources.Add(normalized);
 

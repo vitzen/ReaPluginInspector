@@ -38,7 +38,7 @@ public sealed class RppParserService : IRppParserService
             var trimmed = line.Trim();
             if (trimmed.Length == 0) continue;
 
-            // Закрывающий тег >
+            // Closing tag >
             if (trimmed == ">")
             {
                 if (stack.Count > 0)
@@ -54,7 +54,7 @@ public sealed class RppParserService : IRppParserService
                 continue;
             }
 
-            // Многострочный открывающий тег: <TAGNAME ...
+            // Multiline opening tag: <TAGNAME ...
             if (trimmed.StartsWith("<") && !trimmed.EndsWith(">"))
             {
                 var tagName = GetTagName(trimmed);
@@ -82,7 +82,7 @@ public sealed class RppParserService : IRppParserService
                 continue;
             }
 
-            // Однострочный тег: <TAG ...>
+            // Single-line tag: <TAG ...>
             if (trimmed.StartsWith("<") && trimmed.EndsWith(">"))
             {
                 var inner = trimmed.AsSpan(1, trimmed.Length - 2).Trim().ToString();
@@ -111,7 +111,7 @@ public sealed class RppParserService : IRppParserService
                     continue;
                 }
 
-                // NAME внутри TRACK
+                // NAME inside TRACK
                 if (firstWord.Equals("NAME", System.StringComparison.OrdinalIgnoreCase) &&
                     stack.Contains("TRACK") && currentTrackName == null)
                 {
@@ -122,7 +122,7 @@ public sealed class RppParserService : IRppParserService
                 continue;
             }
 
-            // Обычная строка внутри блока: NAME "..." или Base64-данные (пропускаем)
+            // Regular line inside block: NAME "..." or Base64 data (skip)
             if (stack.Contains("TRACK") && currentTrackName == null &&
                 trimmed.StartsWith("NAME ", System.StringComparison.OrdinalIgnoreCase))
             {
@@ -130,7 +130,7 @@ public sealed class RppParserService : IRppParserService
                 continue;
             }
 
-            // Action-маркеры: MARKER ... "!_..."
+            // Action markers: MARKER ... "!_..."
             if (trimmed.StartsWith("MARKER ", System.StringComparison.OrdinalIgnoreCase) &&
                 mode == ScanMode.AllPlugins)
             {

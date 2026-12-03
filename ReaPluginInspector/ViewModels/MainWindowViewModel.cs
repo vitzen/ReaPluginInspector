@@ -72,13 +72,13 @@ public partial class MainWindowViewModel : ViewModelBase
     }
 
     [ObservableProperty]
-    private List<string> _scanModes = new() { "Все плагины", "Только JS" };
+    private List<string> _scanModes = new() { "All Plugins", "JS Only" };
 
     [ObservableProperty]
-    private string _selectedScanMode = "Все плагины";
+    private string _selectedScanMode = "All Plugins";
 
     [ObservableProperty]
-    private string _statusMessage = "Готово";
+    private string _statusMessage = "Ready";
 
     [ObservableProperty]
     private bool _isScanning;
@@ -106,7 +106,7 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             var files = await _ownerWindow.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
             {
-                Title = "Выберите REAPER проект (.rpp)",
+                Title = "Select REAPER Project (.rpp)",
                 AllowMultiple = false,
                 FileTypeFilter = new[]
                 {
@@ -127,8 +127,8 @@ public partial class MainWindowViewModel : ViewModelBase
             }
         }
         catch (Exception ex)
-        {
-            StatusMessage = $"Ошибка AddProject: {ex.Message}";
+            {
+                StatusMessage = $"AddProject Error: {ex.Message}";
         }
     }
 
@@ -141,7 +141,7 @@ public partial class MainWindowViewModel : ViewModelBase
             .ToList();
         foreach (var file in files)
             await ScanProjectAsync(file);
-        StatusMessage = $"Просканировано проектов: {files.Count}";
+        StatusMessage = $"Projects scanned: {files.Count}";
     }
 
     internal async Task ScanProjectAsync(string filePath)
@@ -149,11 +149,11 @@ public partial class MainWindowViewModel : ViewModelBase
         if (!File.Exists(filePath)) return;
 
         IsScanning = true;
-        StatusMessage = $"Сканирование: {Path.GetFileName(filePath)}";
+        StatusMessage = $"Scanning: {Path.GetFileName(filePath)}";
 
         try
         {
-            var mode = SelectedScanMode == "Все плагины" ? ScanMode.AllPlugins : ScanMode.OnlyJsPlugins;
+            var mode = SelectedScanMode == "All Plugins" ? ScanMode.AllPlugins : ScanMode.OnlyJsPlugins;
             var result = await Task.Run(() => _rppParser.Parse(filePath, mode));
 
             var jsPaths = result.JsPlugins.Select(p => p.Path).Where(p => !string.IsNullOrEmpty(p));
@@ -176,14 +176,14 @@ public partial class MainWindowViewModel : ViewModelBase
                 System.Console.WriteLine($"[DEBUG] ReaPackRepos count: {result.ReaPackRepos.Count}, JsPlugins count: {result.JsPlugins.Count}");
                 foreach (var repo in result.ReaPackRepos)
                     System.Console.WriteLine($"[DEBUG] Repo: {repo.Name} -> {repo.IndexUrl}");
-                StatusMessage = $"Добавлен проект: {vm.ProjectName} (всего проектов: {Projects.Count}, плагинов: {vm.MainPluginCount}, JS: {vm.JsPluginCount}, репозиториев: {vm.RepoCount}, маркеров: {vm.MarkerCount})";
+                StatusMessage = $"Project added: {vm.ProjectName} (total projects: {Projects.Count}, plugins: {vm.MainPluginCount}, JS: {vm.JsPluginCount}, repos: {vm.RepoCount}, markers: {vm.MarkerCount})";
             });
         }
         catch (Exception ex)
         {
             Dispatcher.UIThread.Post(() =>
             {
-                StatusMessage = $"Ошибка сканирования: {ex.Message}";
+                StatusMessage = $"Scan Error: {ex.Message}";
             });
         }
         finally
@@ -197,7 +197,7 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         if (Projects.Count == 0)
         {
-            StatusMessage = "Нет проектов для экспорта.";
+            StatusMessage = "No projects to export.";
             return;
         }
 
@@ -205,11 +205,11 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             var file = await _ownerWindow.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
             {
-                Title = "Сохранить отчёт",
+                Title = "Save Report",
                 DefaultExtension = "txt",
                 FileTypeChoices = new[]
                 {
-                    new FilePickerFileType("Текстовый файл")
+                        new FilePickerFileType("Text File")
                     {
                         Patterns = new[] { "*.txt" }
                     }
@@ -221,7 +221,7 @@ public partial class MainWindowViewModel : ViewModelBase
             var localPath = file.TryGetLocalPath();
             if (localPath == null)
             {
-                StatusMessage = "Не удалось определить путь сохранения.";
+                StatusMessage = "Could not determine save path.";
                 return;
             }
 
@@ -233,11 +233,11 @@ public partial class MainWindowViewModel : ViewModelBase
                     _reportExporter.ExportJsPluginsReport(vm.Result, localPath);
             }
 
-            StatusMessage = $"Отчёты экспортированы: {localPath}";
+            StatusMessage = $"Reports exported: {localPath}";
         }
         catch (Exception ex)
         {
-            StatusMessage = $"Ошибка экспорта: {ex.Message}";
+            StatusMessage = $"Export Error: {ex.Message}";
         }
     }
 
@@ -246,6 +246,6 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         Projects.Clear();
         SelectedProject = null;
-        StatusMessage = "Очищено.";
+        StatusMessage = "Cleared.";
     }
 }

@@ -29,7 +29,7 @@ public static class AsciiTableFormatter
         sb.AppendLine(title);
         sb.AppendLine(new string('=', title.Length));
 
-        var headers = new List<string> { "Плагин", "Тип", "Кол-во", "Дорожки" };
+        var headers = new List<string> { "Plugin", "Type", "Count", "Tracks" };
         var rows = new List<List<string>>();
 
         foreach (var p in plugins)
@@ -54,7 +54,7 @@ public static class AsciiTableFormatter
         sb.AppendLine(title);
         sb.AppendLine(new string('=', title.Length));
 
-        var headers = new List<string> { "Репозиторий", "URL index.xml" };
+        var headers = new List<string> { "Repository", "URL index.xml" };
         var rows = new List<List<string>>();
 
         foreach (var r in repos)

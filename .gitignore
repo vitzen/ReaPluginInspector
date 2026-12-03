@@ -1,8 +1,8 @@
 ## ====================================================================
-## ОПТИМИЗИРОВАННЫЙ .GITIGNORE ДЛЯ .NET (C#) & JETBRAINS RIDER / VS
+## OPTIMIZED .GITIGNORE FOR .NET (C#) & JETBRAINS RIDER / VS
 ## ====================================================================
 
-# Папки сборки и результаты компиляции
+# Build folders and compilation output
 [Bb]in/
 [Oo]bj/
 [Dd]ebug/
@@ -14,7 +14,7 @@ x86/
 bld/
 [Ll]og/
 
-# Файлы пользовательских настроек (личные, не для репозитория)
+# User settings files (personal, not for repository)
 *.user
 *.suo
 *.rsuser
@@ -22,7 +22,7 @@ bld/
 *.sln.docstates
 *.userprefs
 
-# Настройки сред разработки (IDE)
+# IDE settings
 .vs/
 .idea/
 *.sln.iml
@@ -32,7 +32,7 @@ bld/
 PROJECT_STRUCTURE.md
 WINDOWS_BUILD_RELEASE.md
 
-# Сборка и вспомогательные скрипты (локальные/не для публикации)
+# Build and auxiliary scripts (local/not for publishing)
 build-release.sh
 build-release.sh.backup
 build-dmg.sh
@@ -40,28 +40,28 @@ tools/
 YTVideoDownloader.Tests/
 *.wxs
 
-# Конфигурация VS Code (сохраняем общие настройки команды, скрываем остальное)
+# VS Code configuration (keep shared team settings, hide the rest)
 .vscode/
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# NuGet пакеты (восстанавливаются автоматически)
+# NuGet packages (restored automatically)
 *.nupkg
 **/[Pp]ackages/*
 !**/[Pp]ackages/build/
 *.nuget.props
 *.nuget.targets
 
-# Локальные файлы конфигурации и секреты (чтобы случайно не слить пароли)
+# Local configuration files and secrets (to avoid accidentally committing passwords)
 appsettings.Development.json
 appsettings.Local.json
 *.pubxml
 *.azurePubxml
 PublishScripts/
 
-# Временные файлы операционных систем
+# OS temporary files
 Thumbs.db
 Desktop.ini
 .DS_Store
@@ -70,15 +70,15 @@ Desktop.ini
 artifacts/
 
 # ====================================================================
-# ДОПОЛНИТЕЛЬНО: DOCKER, СЕРВЕРЫ И ЛОКАЛЬНЫЕ БАЗЫ ДАННЫХ
+# ADDITIONAL: DOCKER, SERVERS AND LOCAL DATABASES
 # ====================================================================
 
-# Локальные файлы Docker
+# Local Docker files
 .dockerignore
-# Раскомментируйте строку ниже, если не хотите пушить настройки docker-compose:
+# Uncomment the line below if you don't want to push docker-compose settings:
 # docker-compose.override.yml
 
-# Локальные базы данных (SQL Server / SQLite)
+# Local databases (SQL Server / SQLite)
 *.mdf
 *.ldf
 *.ndf
@@ -86,7 +86,7 @@ artifacts/
 *.sqlite
 *.sqlite3
 
-# Сертификаты безопасности (Strong Name и SSL)
+# Security certificates (Strong Name and SSL)
 *.pfx
 *.snk
 

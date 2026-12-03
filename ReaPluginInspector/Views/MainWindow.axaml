@@ -16,27 +16,27 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Верхняя панель -->
+        <!-- Top panel -->
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="12" Spacing="12">
             <TextBlock Text="REAPER Plugin Inspector" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
             <Separator VerticalAlignment="Stretch" Margin="12,0" />
             <ComboBox ItemsSource="{Binding ScanModes}" SelectedItem="{Binding SelectedScanMode}" Width="160" VerticalAlignment="Center" />
-            <Button Content="Экспорт отчётов" Command="{Binding ExportReportCommand}" Width="160" Margin="12,0,0,0" />
-            <Button Content="Очистить" Command="{Binding ClearCommand}" Width="80" Margin="8,0,0,0" />
+            <Button Content="Export Reports" Command="{Binding ExportReportCommand}" Width="160" Margin="12,0,0,0" />
+            <Button Content="Clear" Command="{Binding ClearCommand}" Width="80" Margin="8,0,0,0" />
         </StackPanel>
 
-        <!-- Основная область -->
+        <!-- Main area -->
         <Grid Grid.Row="1" Margin="12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="260" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <!-- Список проектов -->
+            <!-- Project list -->
             <Border Grid.Column="0" BorderBrush="{DynamicResource ThemeBorderLowBrush}" BorderThickness="1" CornerRadius="4">
                 <StackPanel>
-                    <TextBlock Text="Проекты" FontWeight="Bold" Margin="8" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                    <Button Content="Добавить .rpp" Command="{Binding AddProjectCommand}" Margin="8" Height="32" />
+                    <TextBlock Text="Projects" FontWeight="Bold" Margin="8" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                    <Button Content="Add .rpp" Command="{Binding AddProjectCommand}" Margin="8" Height="32" />
                     <ListBox ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}" Background="{DynamicResource ThemeBackgroundBrush}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
@@ -47,7 +47,7 @@
                 </StackPanel>
             </Border>
 
-            <!-- Детали проекта -->
+            <!-- Project details -->
             <Grid Grid.Column="1" Margin="12,0,0,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -58,7 +58,7 @@
                 <TextBlock Grid.Row="0" Text="{Binding SelectedProjectPath}" FontSize="11" Margin="0,26,0,0" Foreground="{DynamicResource ThemeForegroundMediumBrush}" />
 
                 <TabControl Grid.Row="1">
-                    <TabItem Header="Основные плагины" Padding="8,4" FontSize="12" MinWidth="0">
+                    <TabItem Header="Main Plugins" Padding="8,4" FontSize="12" MinWidth="0">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
@@ -71,10 +71,10 @@
                                     <ColumnDefinition Width="80" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="Плагин" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="1" Text="Тип" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="2" Text="Кол-во" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="3" Text="Дорожки" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                <TextBlock Grid.Column="0" Text="Plugin" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                <TextBlock Grid.Column="1" Text="Type" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                <TextBlock Grid.Column="2" Text="Count" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                <TextBlock Grid.Column="3" Text="Tracks" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
                             </Grid>
                             <ListBox Grid.Row="1" ItemsSource="{Binding SelectedProjectMainPlugins}" Background="{DynamicResource ThemeBackgroundBrush}" BorderThickness="0">
                                 <ListBox.ItemTemplate>
@@ -96,7 +96,7 @@
                             </ListBox>
                         </Grid>
                     </TabItem>
-                    <TabItem Header="JS-плагины (JSFX)" Padding="8,4" FontSize="12" MinWidth="0">
+                    <TabItem Header="JS Plugins (JSFX)" Padding="8,4" FontSize="12" MinWidth="0">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
@@ -109,10 +109,10 @@
                                     <ColumnDefinition Width="80" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="Плагин" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="1" Text="Тип" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="2" Text="Кол-во" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="3" Text="Дорожки" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                <TextBlock Grid.Column="0" Text="Plugin" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                <TextBlock Grid.Column="1" Text="Type" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                <TextBlock Grid.Column="2" Text="Count" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                <TextBlock Grid.Column="3" Text="Tracks" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
                             </Grid>
                             <ListBox Grid.Row="1" ItemsSource="{Binding SelectedProjectJsPlugins}" Background="{DynamicResource ThemeBackgroundBrush}" BorderThickness="0">
                                 <ListBox.ItemTemplate>
@@ -134,7 +134,7 @@
                             </ListBox>
                         </Grid>
                     </TabItem>
-                    <TabItem Header="ReaPack репозитории" Padding="8,4" FontSize="12" MinWidth="0">
+                    <TabItem Header="ReaPack Repositories" Padding="8,4" FontSize="12" MinWidth="0">
                         <ListBox ItemsSource="{Binding SelectedProjectReaPackRepos}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
@@ -143,7 +143,7 @@
                             </ListBox.ItemTemplate>
                         </ListBox>
                     </TabItem>
-                    <TabItem Header="Action-маркеры" Padding="8,4" FontSize="12" MinWidth="0">
+                    <TabItem Header="Action Markers" Padding="8,4" FontSize="12" MinWidth="0">
                         <ListBox ItemsSource="{Binding SelectedProjectActionMarkers}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
@@ -156,7 +156,7 @@
             </Grid>
         </Grid>
 
-        <!-- Статусная панель -->
+        <!-- Status bar -->
         <Border Grid.Row="2" BorderBrush="{DynamicResource ThemeBorderLowBrush}" BorderThickness="0,1,0,0" Background="{DynamicResource ThemeBackgroundBrush}">
             <TextBlock Text="{Binding StatusMessage}" Margin="12,6" VerticalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
         </Border>

@@ -30,14 +30,14 @@ public sealed class ReaPackResolverService : IReaPackResolverService
         System.Console.WriteLine($"[DEBUG ReaPack] ReaPack dir exists: {System.IO.Directory.Exists(reaperPackDir)}");
         System.Console.WriteLine($"[DEBUG ReaPack] reapack.ini exists: {System.IO.File.Exists(iniPath)}");
 
-        // Парсинг reapack.ini
+        // Parsing reapack.ini
         if (System.IO.File.Exists(iniPath))
         {
             ParseReaPackIni(iniPath);
             System.Console.WriteLine($"[DEBUG ReaPack] Parsed {_reposByName.Count} repos from reapack.ini");
         }
 
-        // Парсинг XML-индексов
+        // Parsing XML indexes
         if (System.IO.Directory.Exists(reaperPackDir))
         {
             var xmlFiles = System.IO.Directory.GetFiles(reaperPackDir, "*.xml", System.IO.SearchOption.AllDirectories);
@@ -45,13 +45,13 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             foreach (var xmlFile in xmlFiles)
             {
                 try { ParseIndexXml(xmlFile); }
-                catch { /* пропускаем битые индексы */ }
+                catch { /* skip broken indexes */ }
             }
             System.Console.WriteLine($"[DEBUG ReaPack] Total repos after XML: {_reposByName.Count}");
             System.Console.WriteLine($"[DEBUG ReaPack] Sources: {_reposBySource.Count}, Roots: {_reposByRoot.Count}, FileNames: {_reposByFileName.Count}");
         }
 
-        // Индексируем физические файлы .jsfx в папке Effects и ReaPack
+        // Indexing physical .jsfx files in Effects and ReaPack folders
         IndexJsxFiles(reaperResourcePath);
         System.Console.WriteLine($"[DEBUG ReaPack] After JSX indexing: FileNames: {_reposByFileName.Count}, NoExt: {_reposByFileNameNoExt.Count}");
     }
@@ -65,15 +65,15 @@ public sealed class ReaPackResolverService : IReaPackResolverService
         var normalized = NormalizePath(jsfxPath);
         System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Trying: {normalized}");
 
-        // Уровень 1: точное совпадение относительного пути из <source>
+        // Level 1: exact match of relative path from <source>
         if (_reposBySource.TryGetValue(normalized, out var repo))
         {
             System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 1 match (exact path): {repo.Name}");
             return repo;
         }
 
-        // Уровень 2: совпадение по первому сегменту пути (папке плагина) к имени репозитория
-        // Например: "Tukan/LA-2KAN S2 (Tukan)" → "Tukan" → репозиторий "Tukan"
+        // Level 2: match first path segment (plugin folder) to repository name
+        // Example: "Tukan/LA-2KAN S2 (Tukan)" → "Tukan" → repository "Tukan"
         var firstSlash = normalized.IndexOf('/');
         if (firstSlash > 0)
         {
@@ -85,7 +85,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             }
         }
 
-        // Уровень 2 (стары): совпадение по корневой папке репозитория (например, "Saike Tools/")
+        // Level 2 (old): match by repository root folder (e.g., "Saike Tools/")
         var root = GetRootFolder(normalized);
         if (root != null && _reposByRoot.TryGetValue(root, out var repoByRoot))
         {
@@ -93,7 +93,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             return repoByRoot;
         }
 
-        // Уровень 3: совпадение по имени файла
+        // Level 3: match by filename
         var fileName = System.IO.Path.GetFileName(normalized);
         if (fileName != null && _reposByFileName.TryGetValue(fileName, out var repoByFile))
         {
@@ -101,7 +101,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             return repoByFile;
         }
 
-        // Уровень 3b: совпадение по имени файла без расширения
+        // Level 3b: match by filename without extension
         var fileNameNoExt = System.IO.Path.GetFileNameWithoutExtension(normalized);
         if (fileNameNoExt != null && _reposByFileNameNoExt.TryGetValue(fileNameNoExt, out var repoByFileNoExt))
         {
@@ -109,7 +109,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             return repoByFileNoExt;
         }
 
-        // Уровень 4: чтение URL из заголовка .jsfx файла (как в Lua-скрипте extract_url_from_file)
+        // Level 4: read URL from .jsfx file header (as in Lua script extract_url_from_file)
         var physicalPath = FindPhysicalJsxFile(normalized);
         if (physicalPath != null)
         {
@@ -118,7 +118,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             if (fallbackUrl != null)
             {
                 System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 4 match (file header URL): {fallbackUrl}");
-                return new ReaPackRepoInfo { Name = "Указано в файле", IndexUrl = fallbackUrl };
+                return new ReaPackRepoInfo { Name = "Specified in file", IndexUrl = fallbackUrl };
             }
             System.Console.WriteLine($"[DEBUG ReaPack.Resolve] No URL found in file header");
         }
@@ -148,7 +148,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
                     var fileNameNoExt = System.IO.Path.GetFileNameWithoutExtension(file);
                     var relativePath = NormalizePath(System.IO.Path.GetRelativePath(reaperResourcePath, file));
 
-                    // Ищем репозиторий для этого файла по путям в кэше
+                    // Searching for repository for this file by paths in cache
                     ReaPackRepoInfo? foundRepo = null;
                     if (_reposBySource.TryGetValue(relativePath, out var repoBySource))
                         foundRepo = repoBySource;
@@ -168,42 +168,42 @@ public sealed class ReaPackResolverService : IReaPackResolverService
                     }
                 }
             }
-            catch { /* игнорируем ошибки индексации */ }
+            catch { /* ignore indexing errors */ }
         }
     }
 
     private string? FindPhysicalJsxFile(string jsfxPath)
     {
-        // Если файл существует по указанному пути, возвращаем его
+        // If file exists at specified path, return it
         if (System.IO.File.Exists(jsfxPath))
             return jsfxPath;
 
-        // Если путь не содержит расширения, попробуем добавить .jsfx
+        // If path doesn't contain extension, try adding .jsfx
         if (!jsfxPath.EndsWith(".jsfx", StringComparison.OrdinalIgnoreCase) &&
             System.IO.File.Exists(jsfxPath + ".jsfx"))
             return jsfxPath + ".jsfx";
 
-        // Если есть путь к ресурсам REAPER, поищем в папке Effects
+        // If REAPER resource path exists, search in Effects folder
         if (!string.IsNullOrEmpty(_reaperResourcePath))
         {
             var effectsDir = System.IO.Path.Combine(_reaperResourcePath, "Effects");
             if (System.IO.Directory.Exists(effectsDir))
             {
-                // Прямой путь
+                // Direct path
                 var fullPath = System.IO.Path.Combine(effectsDir, jsfxPath);
                 if (System.IO.File.Exists(fullPath)) return fullPath;
 
-                // С добавлением .jsfx
+                // With .jsfx added
                 var fullPathWithExt = System.IO.Path.Combine(effectsDir, jsfxPath + ".jsfx");
                 if (System.IO.File.Exists(fullPathWithExt)) return fullPathWithExt;
 
-                // Рекурсивный поиск по имени файла
+                // Recursive search by filename
                 var fileName = System.IO.Path.GetFileName(jsfxPath);
                 if (fileName != null)
                 {
                     foreach (var file in System.IO.Directory.GetFiles(effectsDir, fileName, System.IO.SearchOption.AllDirectories))
                         return file;
-                    // С расширением .jsfx
+                    // With .jsfx extension
                     foreach (var file in System.IO.Directory.GetFiles(effectsDir, fileName + ".jsfx", System.IO.SearchOption.AllDirectories))
                         return file;
                 }
@@ -228,7 +228,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
                     return match.Value;
             }
         }
-        catch { /* игнорируем ошибки чтения */ }
+        catch { /* ignore read errors */ }
         return null;
     }
 
@@ -253,7 +253,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             if (line.Length == 0 || line.StartsWith("[") || line.StartsWith("#") || line.StartsWith(";"))
                 continue;
 
-            // Формат: Name = URL  или  Name|URL
+            // Format: Name = URL  or  Name|URL
             string? name = null;
             string? url = null;
 
@@ -290,7 +290,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
         var repo = _reposByName.GetValueOrDefault(indexName)
                    ?? new ReaPackRepoInfo { Name = indexName, IndexUrl = string.Empty };
 
-        // Извлекаем URL репозитория из первого <source> (как в Lua-скрипте)
+        // Extract repository URL from first <source> (as in Lua script)
         if (string.IsNullOrEmpty(repo.IndexUrl))
         {
             var firstSourceUrl = index.Descendants("source")
@@ -306,9 +306,9 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             if (string.IsNullOrEmpty(sourceUrl) || !Uri.IsWellFormedUriString(sourceUrl, UriKind.Absolute))
                 continue;
 
-            // Извлекаем относительный путь из URL (как в Lua-скрипте)
-            // Пример URL: https://github.com/JoepVanlier/JSFX/raw/abc123/Abyss/saike_abyss.jsfx
-            // Относительный путь: Abyss/saike_abyss.jsfx
+            // Extract relative path from URL (as in Lua script)
+            // Example URL: https://github.com/JoepVanlier/JSFX/raw/abc123/Abyss/saike_abyss.jsfx
+            // Relative path: Abyss/saike_abyss.jsfx
             var relPath = ExtractRelativePathFromUrl(sourceUrl);
             if (relPath != null)
             {
@@ -341,7 +341,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             if (path.StartsWith("/"))
                 path = path.Substring(1);
             var parts = path.Split('/');
-            // Ищем raw/ сегмент и берём всё после него
+            // Looking for raw/ segment and take everything after it
             for (var i = 0; i < parts.Length - 1; i++)
             {
                 if (parts[i].Equals("raw", StringComparison.OrdinalIgnoreCase) ||
@@ -352,7 +352,7 @@ public sealed class ReaPackResolverService : IReaPackResolverService
                         return rel;
                 }
             }
-            // Fallback: берём последние 2 сегмента (папка/файл)
+            // Fallback: take last 2 segments (folder/file)
             if (parts.Length >= 3)
                 return string.Join("/", parts, parts.Length - 2, 2);
             return path;

@@ -31,7 +31,7 @@ public sealed class ReportExporterService : IReportExporterService
         foreach (var r in result.ReaPackRepos)
             repoRows.Add(new List<string> { r.Name, r.IndexUrl });
         sb.AppendLine(AsciiTableFormatter.Format(
-            new List<string> { "Репозиторий", "URL index.xml" }, repoRows, new[] { 42, 80 }));
+            new List<string> { "Repository", "URL index.xml" }, repoRows, new[] { 42, 80 }));
         sb.AppendLine();
 
         sb.AppendLine("End of report.");
@@ -59,7 +59,7 @@ public sealed class ReportExporterService : IReportExporterService
         foreach (var r in result.ReaPackRepos)
             repoRows.Add(new List<string> { r.Name, r.IndexUrl });
         sb.AppendLine(AsciiTableFormatter.Format(
-            new List<string> { "Репозиторий", "URL index.xml" }, repoRows, new[] { 42, 80 }));
+            new List<string> { "Repository", "URL index.xml" }, repoRows, new[] { 42, 80 }));
         sb.AppendLine();
         sb.AppendLine("End of report.");
 
@@ -77,7 +77,7 @@ public sealed class ReportExporterService : IReportExporterService
         sb.AppendLine($"Generated: {System.DateTime.Now:yyyy-MM-dd HH:mm:ss}");
         sb.AppendLine();
 
-        var headers = new List<string> { "Проект", "Основных плагинов", "JS-плагинов", "Репозиториев", "Маркеров" };
+        var headers = new List<string> { "Project", "Main Plugins", "JS Plugins", "Repositories", "Markers" };
         var rows = new List<List<string>>();
 
         foreach (var r in results)

@@ -20,8 +20,8 @@
             <TextBlock Text="REAPER Plugin Inspector" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
             <Separator VerticalAlignment="Stretch" Margin="12,0" />
             <ComboBox ItemsSource="{Binding ScanModes}" SelectedItem="{Binding SelectedScanMode}" Width="160" VerticalAlignment="Center" />
-            <Button Content="Экспорт отчётов" Command="{Binding ExportReport}" Width="120" Margin="12,0,0,0" />
-            <Button Content="Очистить" Command="{Binding Clear}" Width="80" Margin="8,0,0,0" />
+            <Button Content="Экспорт отчётов" Command="{Binding ExportReportCommand}" Width="120" Margin="12,0,0,0" />
+            <Button Content="Очистить" Command="{Binding ClearCommand}" Width="80" Margin="8,0,0,0" />
         </StackPanel>
 
         <!-- Основная область -->
@@ -35,7 +35,7 @@
             <Border Grid.Column="0" BorderBrush="{DynamicResource ThemeBorderLowBrush}" BorderThickness="1" CornerRadius="4">
                 <StackPanel>
                     <TextBlock Text="Проекты" FontWeight="Bold" Margin="8" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                    <Button Content="Добавить .rpp" Command="{Binding AddProject}" Margin="8" Height="32" />
+                    <Button Content="Добавить .rpp" Command="{Binding AddProjectCommand}" Margin="8" Height="32" />
                     <ListBox ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}" Background="{DynamicResource ThemeBackgroundBrush}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>

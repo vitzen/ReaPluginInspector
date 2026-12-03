@@ -12,13 +12,13 @@ public partial class MainWindow : Window
 {
     public MainWindow()
     {
-        InitializeComponent();
-
         var rppParser = new RppParserService() as IRppParserService;
         var reaPackResolver = new ReaPackResolverService() as IReaPackResolverService;
         var reportExporter = new ReportExporterService() as IReportExporterService;
 
         DataContext = new MainWindowViewModel(rppParser, reaPackResolver, reportExporter);
+
+        InitializeComponent();
 
         // Drag-and-Drop файлов .rpp
         this.AddHandler(DragDrop.DropEvent, OnDrop);

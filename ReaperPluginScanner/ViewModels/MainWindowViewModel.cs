@@ -51,27 +51,36 @@ public partial class MainWindowViewModel : ViewModelBase
 
     partial void OnSelectedScanModeChanged(string value)
     {
-        // Применяем режим ко всем существующим проектам при необходимости
     }
 
     [RelayCommand]
     private async Task AddProject()
     {
-        var dialog = new OpenFileDialog
+        try
         {
-            Title = "Выберите REAPER проект (.rpp)",
-            AllowMultiple = false
-        };
-        dialog.Filters.Add(new FileDialogFilter
-        {
-            Name = "REAPER Project Files",
-            Extensions = { "rpp" }
-        });
+            StatusMessage = "Открытие диалога выбора файла...";
+            var dialog = new OpenFileDialog
+            {
+                Title = "Выберите REAPER проект (.rpp)",
+                AllowMultiple = false
+            };
+            dialog.Filters.Add(new FileDialogFilter
+            {
+                Name = "REAPER Project Files",
+                Extensions = { "rpp" }
+            });
 
-        var result = await dialog.ShowAsync(_ownerWindow);
-        if (result != null && result.Length > 0)
+            var result = await dialog.ShowAsync(_ownerWindow);
+            StatusMessage = $"Диалог вернул: {(result == null ? "null" : result.Length + " файлов")}";
+
+            if (result != null && result.Length > 0)
+            {
+                await ScanProjectAsync(result[0]);
+            }
+        }
+        catch (Exception ex)
         {
-            await ScanProjectAsync(result[0]);
+            StatusMessage = $"Ошибка AddProject: {ex.Message}";
         }
     }
 

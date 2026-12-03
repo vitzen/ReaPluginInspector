@@ -62,7 +62,21 @@
                         <ListBox ItemsSource="{Binding SelectedProjectMainPlugins}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Name}" />
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="{Binding Type, StringFormat='{}{0}: '}" FontWeight="Bold"
+                                                   Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                        <TextBlock Text="{Binding Count, StringFormat='   Шт.: {0}'}"
+                                                   Foreground="{DynamicResource ThemeForegroundMediumBrush}" FontSize="11"
+                                                   Margin="0,2,0,0" />
+                                        <ItemsControl ItemsSource="{Binding Tracks}" Margin="16,4,0,0">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
@@ -71,7 +85,20 @@
                         <ListBox ItemsSource="{Binding SelectedProjectJsPlugins}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Name}" />
+                                    <StackPanel Margin="4">
+                                        <TextBlock Text="{Binding Name}" FontWeight="Bold"
+                                                   Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                        <TextBlock Text="{Binding Count, StringFormat='   Шт.: {0}'}"
+                                                   Foreground="{DynamicResource ThemeForegroundMediumBrush}" FontSize="11"
+                                                   Margin="0,2,0,0" />
+                                        <ItemsControl ItemsSource="{Binding Tracks}" Margin="16,4,0,0">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>

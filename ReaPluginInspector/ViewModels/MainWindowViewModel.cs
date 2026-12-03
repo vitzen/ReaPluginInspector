@@ -9,10 +9,10 @@ using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using ReaperPluginScanner.Models;
-using ReaperPluginScanner.Services.Interfaces;
+using ReaPluginInspector.Models;
+using ReaPluginInspector.Services.Interfaces;
 
-namespace ReaperPluginScanner.ViewModels;
+namespace ReaPluginInspector.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {

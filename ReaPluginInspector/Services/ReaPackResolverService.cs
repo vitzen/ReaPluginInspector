@@ -1,11 +1,11 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using ReaperPluginScanner.Models;
-using ReaperPluginScanner.Services.Interfaces;
+using ReaPluginInspector.Models;
+using ReaPluginInspector.Services.Interfaces;
 using System.Runtime.InteropServices;
 
-namespace ReaperPluginScanner.Services;
+namespace ReaPluginInspector.Services;
 
 public sealed class ReaPackResolverService : IReaPackResolverService
 {

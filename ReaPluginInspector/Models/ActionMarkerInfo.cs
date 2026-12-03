@@ -1,4 +1,4 @@
-namespace ReaperPluginScanner.Models;
+namespace ReaPluginInspector.Models;
 
 public class ActionMarkerInfo
 {

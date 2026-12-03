@@ -2,12 +2,12 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Markup.Xaml;
-using ReaperPluginScanner.Services;
-using ReaperPluginScanner.Services.Interfaces;
-using ReaperPluginScanner.ViewModels;
+using ReaPluginInspector.Services;
+using ReaPluginInspector.Services.Interfaces;
+using ReaPluginInspector.ViewModels;
 using System.Runtime.InteropServices;
 
-namespace ReaperPluginScanner.Views;
+namespace ReaPluginInspector.Views;
 
 public partial class MainWindow : Window
 {

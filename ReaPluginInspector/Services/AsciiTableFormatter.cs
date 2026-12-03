@@ -1,7 +1,7 @@
 using System.Text;
-using ReaperPluginScanner.Models;
+using ReaPluginInspector.Models;
 
-namespace ReaperPluginScanner.Services;
+namespace ReaPluginInspector.Services;
 
 public static class AsciiTableFormatter
 {

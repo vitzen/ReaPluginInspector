@@ -5,8 +5,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <RootNamespace>ReaperPluginScanner</RootNamespace>
-    <AssemblyName>ReaperPluginScanner</AssemblyName>
+    <RootNamespace>ReaPluginInspector</RootNamespace>
+    <AssemblyName>ReaPluginInspector</AssemblyName>
     <UseAvalonia>true</UseAvalonia>
   </PropertyGroup>
 

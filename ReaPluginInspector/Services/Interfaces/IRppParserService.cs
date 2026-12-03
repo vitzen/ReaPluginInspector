@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using ReaperPluginScanner.Models;
+using ReaPluginInspector.Models;
 
-namespace ReaperPluginScanner.Services.Interfaces;
+namespace ReaPluginInspector.Services.Interfaces;
 
 public interface IRppParserService
 {

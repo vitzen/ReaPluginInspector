@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace ReaperPluginScanner.ViewModels;
+namespace ReaPluginInspector.ViewModels;
 
 public abstract partial class ViewModelBase : ObservableObject
 {

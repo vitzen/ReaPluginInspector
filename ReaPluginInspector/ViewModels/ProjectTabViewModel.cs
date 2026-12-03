@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
-using ReaperPluginScanner.Models;
+using ReaPluginInspector.Models;
 
-namespace ReaperPluginScanner.ViewModels;
+namespace ReaPluginInspector.ViewModels;
 
 public partial class ProjectTabViewModel : ViewModelBase
 {

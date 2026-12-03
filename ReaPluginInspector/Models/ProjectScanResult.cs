@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace ReaperPluginScanner.Models;
+namespace ReaPluginInspector.Models;
 
 public class ProjectScanResult
 {

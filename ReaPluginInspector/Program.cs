@@ -1,8 +1,8 @@
 using System;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
-using ReaperPluginScanner;
-using ReaperPluginScanner.Views;
+using ReaPluginInspector;
+using ReaPluginInspector.Views;
 
 sealed class Program
 {

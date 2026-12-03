@@ -1,8 +1,8 @@
 using System.Text;
-using ReaperPluginScanner.Models;
-using ReaperPluginScanner.Services.Interfaces;
+using ReaPluginInspector.Models;
+using ReaPluginInspector.Services.Interfaces;
 
-namespace ReaperPluginScanner.Services;
+namespace ReaPluginInspector.Services;
 
 public sealed class RppParserService : IRppParserService
 {

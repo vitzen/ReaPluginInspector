@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace ReaperPluginScanner.Models;
+namespace ReaPluginInspector.Models;
 
 public class ReaPackRepoInfo
 {

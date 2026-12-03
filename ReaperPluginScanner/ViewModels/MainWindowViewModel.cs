@@ -26,17 +26,15 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private ProjectTabViewModel? _selectedProject;
 
-    [ObservableProperty]
-    private ObservableCollection<PluginUsageInfo>? _selectedProjectMainPlugins = new();
+    private readonly ObservableCollection<PluginUsageInfo> _selectedProjectMainPlugins = new();
+    private readonly ObservableCollection<PluginUsageInfo> _selectedProjectJsPlugins = new();
+    private readonly ObservableCollection<ReaPackRepoInfo> _selectedProjectReaPackRepos = new();
+    private readonly ObservableCollection<ActionMarkerInfo> _selectedProjectActionMarkers = new();
 
-    [ObservableProperty]
-    private ObservableCollection<PluginUsageInfo>? _selectedProjectJsPlugins = new();
-
-    [ObservableProperty]
-    private ObservableCollection<ReaPackRepoInfo>? _selectedProjectReaPackRepos = new();
-
-    [ObservableProperty]
-    private ObservableCollection<ActionMarkerInfo>? _selectedProjectActionMarkers = new();
+    public ObservableCollection<PluginUsageInfo> SelectedProjectMainPlugins => _selectedProjectMainPlugins;
+    public ObservableCollection<PluginUsageInfo> SelectedProjectJsPlugins => _selectedProjectJsPlugins;
+    public ObservableCollection<ReaPackRepoInfo> SelectedProjectReaPackRepos => _selectedProjectReaPackRepos;
+    public ObservableCollection<ActionMarkerInfo> SelectedProjectActionMarkers => _selectedProjectActionMarkers;
 
     [ObservableProperty]
     private string? _selectedProjectName;
@@ -46,10 +44,23 @@ public partial class MainWindowViewModel : ViewModelBase
 
     partial void OnSelectedProjectChanged(ProjectTabViewModel? value)
     {
-        SelectedProjectMainPlugins = value?.MainPlugins ?? new ObservableCollection<PluginUsageInfo>();
-        SelectedProjectJsPlugins = value?.JsPlugins ?? new ObservableCollection<PluginUsageInfo>();
-        SelectedProjectReaPackRepos = value?.ReaPackRepos ?? new ObservableCollection<ReaPackRepoInfo>();
-        SelectedProjectActionMarkers = value?.ActionMarkers ?? new ObservableCollection<ActionMarkerInfo>();
+        _selectedProjectMainPlugins.Clear();
+        _selectedProjectJsPlugins.Clear();
+        _selectedProjectReaPackRepos.Clear();
+        _selectedProjectActionMarkers.Clear();
+
+        if (value != null)
+        {
+            foreach (var item in value.MainPlugins)
+                _selectedProjectMainPlugins.Add(item);
+            foreach (var item in value.JsPlugins)
+                _selectedProjectJsPlugins.Add(item);
+            foreach (var item in value.ReaPackRepos)
+                _selectedProjectReaPackRepos.Add(item);
+            foreach (var item in value.ActionMarkers)
+                _selectedProjectActionMarkers.Add(item);
+        }
+
         SelectedProjectName = value?.ProjectName;
         SelectedProjectPath = value?.ProjectPath;
     }

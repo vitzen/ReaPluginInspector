@@ -166,6 +166,9 @@ public partial class MainWindowViewModel : ViewModelBase
                 var vm = new ProjectTabViewModel(result);
                 Projects.Add(vm);
                 SelectedProject = vm;
+                System.Console.WriteLine($"[DEBUG] ReaPackRepos count: {result.ReaPackRepos.Count}, JsPlugins count: {result.JsPlugins.Count}");
+                foreach (var repo in result.ReaPackRepos)
+                    System.Console.WriteLine($"[DEBUG] Repo: {repo.Name} -> {repo.IndexUrl}");
                 StatusMessage = $"Добавлен проект: {vm.ProjectName} (всего проектов: {Projects.Count}, плагинов: {vm.MainPluginCount}, JS: {vm.JsPluginCount}, репозиториев: {vm.RepoCount}, маркеров: {vm.MarkerCount})";
             });
         }

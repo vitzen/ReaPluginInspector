@@ -193,7 +193,7 @@ public partial class MainWindowViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void ExportReport()
+    private async Task ExportReport()
     {
         if (Projects.Count == 0)
         {
@@ -201,15 +201,44 @@ public partial class MainWindowViewModel : ViewModelBase
             return;
         }
 
-        foreach (var vm in Projects)
+        try
         {
-            if (vm.Mode == ScanMode.AllPlugins)
-                _reportExporter.ExportAllPluginsReport(vm.Result);
-            else
-                _reportExporter.ExportJsPluginsReport(vm.Result);
-        }
+            var file = await _ownerWindow.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+            {
+                Title = "Сохранить отчёт",
+                DefaultExtension = "txt",
+                FileTypeChoices = new[]
+                {
+                    new FilePickerFileType("Текстовый файл")
+                    {
+                        Patterns = new[] { "*.txt" }
+                    }
+                }
+            });
 
-        StatusMessage = $"Отчёты экспортированы для {Projects.Count} проектов.";
+            if (file == null) return;
+
+            var localPath = file.TryGetLocalPath();
+            if (localPath == null)
+            {
+                StatusMessage = "Не удалось определить путь сохранения.";
+                return;
+            }
+
+            foreach (var vm in Projects)
+            {
+                if (vm.Mode == ScanMode.AllPlugins)
+                    _reportExporter.ExportAllPluginsReport(vm.Result, localPath);
+                else
+                    _reportExporter.ExportJsPluginsReport(vm.Result, localPath);
+            }
+
+            StatusMessage = $"Отчёты экспортированы: {localPath}";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Ошибка экспорта: {ex.Message}";
+        }
     }
 
     [RelayCommand]

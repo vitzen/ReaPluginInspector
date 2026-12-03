@@ -8,10 +8,8 @@ public sealed class ReportExporterService : IReportExporterService
 {
     private static readonly Encoding Utf8Bom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: true);
 
-    public void ExportAllPluginsReport(ProjectScanResult result)
+    public void ExportAllPluginsReport(ProjectScanResult result, string filePath)
     {
-        var dir = result.ProjectDirectory;
-        var filePath = System.IO.Path.Combine(dir, "_All_Plugins_Report.txt");
         var sb = new StringBuilder();
 
         sb.AppendLine($"REAPER Project Plugin Report");
@@ -21,15 +19,12 @@ public sealed class ReportExporterService : IReportExporterService
         sb.AppendLine($"Generated: {System.DateTime.Now:yyyy-MM-dd HH:mm:ss}");
         sb.AppendLine();
 
-        // Основные плагины
         sb.AppendLine(AsciiTableFormatter.FormatPluginTable(
             "MAIN PLUGINS (VST / VST3 / AU / CLAP)", result.MainPlugins.ToList()));
 
-        // JS-плагины
         sb.AppendLine(AsciiTableFormatter.FormatPluginTable(
             "JS PLUGINS (JSFX)", result.JsPlugins.ToList()));
 
-        // ReaPack репозитории
         sb.AppendLine("REAPACK REPOSITORIES FOR THIS PROJECT");
         sb.AppendLine(new string('=', 42));
         var repoRows = new List<List<string>>();
@@ -39,17 +34,13 @@ public sealed class ReportExporterService : IReportExporterService
             new List<string> { "Репозиторий", "URL index.xml" }, repoRows, new[] { 42, 80 }));
         sb.AppendLine();
 
-        // Справочник всех глобальных репозиториев будет добавлен вызывающим кодом
-        sb.AppendLine();
         sb.AppendLine("End of report.");
 
         WriteFile(filePath, sb.ToString());
     }
 
-    public void ExportJsPluginsReport(ProjectScanResult result)
+    public void ExportJsPluginsReport(ProjectScanResult result, string filePath)
     {
-        var dir = result.ProjectDirectory;
-        var filePath = System.IO.Path.Combine(dir, "_JS_Plugins_and_Repos_Report.txt");
         var sb = new StringBuilder();
 
         sb.AppendLine($"REAPER JS Plugin & ReaPack Report");

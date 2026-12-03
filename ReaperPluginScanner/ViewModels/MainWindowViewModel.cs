@@ -46,6 +46,12 @@ public partial class MainWindowViewModel : ViewModelBase
 
     partial void OnSelectedProjectChanged(ProjectTabViewModel? value)
     {
+        System.Console.WriteLine($"[DEBUG] OnSelectedProjectChanged called, value is null: {value == null}");
+        if (value != null)
+        {
+            System.Console.WriteLine($"[DEBUG] Project: {value.ProjectName}, MainPlugins: {value.MainPlugins.Count}, JsPlugins: {value.JsPlugins.Count}, Repos: {value.ReaPackRepos.Count}, Markers: {value.ActionMarkers.Count}");
+        }
+
         SelectedProjectMainPlugins = value?.MainPlugins != null
             ? new ObservableCollection<PluginUsageInfo>(value.MainPlugins)
             : new ObservableCollection<PluginUsageInfo>();
@@ -60,6 +66,8 @@ public partial class MainWindowViewModel : ViewModelBase
             : new ObservableCollection<ActionMarkerInfo>();
         SelectedProjectName = value?.ProjectName;
         SelectedProjectPath = value?.ProjectPath;
+
+        System.Console.WriteLine($"[DEBUG] After assignment: MainPlugins count = {SelectedProjectMainPlugins?.Count}, JsPlugins count = {SelectedProjectJsPlugins?.Count}");
     }
 
     [ObservableProperty]

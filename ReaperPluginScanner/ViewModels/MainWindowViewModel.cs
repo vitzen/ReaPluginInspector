@@ -1,0 +1,137 @@
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using ReaperPluginScanner.Models;
+using ReaperPluginScanner.Services.Interfaces;
+
+namespace ReaperPluginScanner.ViewModels;
+
+public partial class MainWindowViewModel : ViewModelBase
+{
+    private readonly IRppParserService _rppParser;
+    private readonly IReaPackResolverService _reaperPackResolver;
+    private readonly IReportExporterService _reportExporter;
+
+    [ObservableProperty]
+    private ObservableCollection<ProjectTabViewModel> _projects = new();
+
+    [ObservableProperty]
+    private ProjectTabViewModel? _selectedProject;
+
+    [ObservableProperty]
+    private List<string> _scanModes = new() { "Все плагины", "Только JS" };
+
+    [ObservableProperty]
+    private string _selectedScanMode = "Все плагины";
+
+    [ObservableProperty]
+    private string _statusMessage = "Готово";
+
+    [ObservableProperty]
+    private bool _isScanning;
+
+    public MainWindowViewModel(
+        IRppParserService rppParser,
+        IReaPackResolverService reaperPackResolver,
+        IReportExporterService reportExporter)
+    {
+        _rppParser = rppParser;
+        _reaperPackResolver = reaperPackResolver;
+        _reportExporter = reportExporter;
+    }
+
+    partial void OnSelectedScanModeChanged(string value)
+    {
+        // Применяем режим ко всем существующим проектам при необходимости
+    }
+
+    [RelayCommand]
+    private async Task AddProject()
+    {
+        // Заглушка: файловый диалог будет добавлен отдельно
+        StatusMessage = "Используйте Drag-and-Drop или программное добавление проектов.";
+        await Task.CompletedTask;
+    }
+
+    [RelayCommand]
+    private async Task ScanFolderAsync(string? folderPath)
+    {
+        if (string.IsNullOrWhiteSpace(folderPath)) return;
+        var files = Directory.GetFiles(folderPath, "*.rpp", SearchOption.AllDirectories)
+            .Where(f => !f.EndsWith(".bak", System.StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        foreach (var file in files)
+            await ScanProjectAsync(file);
+        StatusMessage = $"Просканировано проектов: {files.Count}";
+    }
+
+    internal async Task ScanProjectAsync(string filePath)
+    {
+        if (!File.Exists(filePath)) return;
+
+        IsScanning = true;
+        StatusMessage = $"Сканирование: {Path.GetFileName(filePath)}";
+
+        await Task.Run(() =>
+        {
+            var mode = SelectedScanMode == "Все плагины" ? ScanMode.AllPlugins : ScanMode.OnlyJsPlugins;
+            var result = _rppParser.Parse(filePath, mode);
+
+            var jsPaths = result.JsPlugins.Select(p => p.Path).Where(p => !string.IsNullOrEmpty(p));
+            var repos = _reaperPackResolver.ResolveAll(jsPaths).ToList();
+            foreach (var repo in repos)
+            {
+                if (!result.ReaPackRepos.Any(r => r.Name.Equals(repo.Name, StringComparison.OrdinalIgnoreCase)))
+                    result.ReaPackRepos.Add(repo);
+            }
+
+            return result;
+        }).ContinueWith(t =>
+        {
+            if (t.IsCompletedSuccessfully)
+            {
+                var vm = new ProjectTabViewModel(t.Result);
+                Projects.Add(vm);
+                SelectedProject = vm;
+                StatusMessage = $"Добавлен проект: {vm.ProjectName}";
+            }
+            else
+            {
+                StatusMessage = $"Ошибка сканирования: {t.Exception?.InnerException?.Message}";
+            }
+            IsScanning = false;
+        }, TaskScheduler.FromCurrentSynchronizationContext());
+    }
+
+    [RelayCommand]
+    private void ExportReport()
+    {
+        if (Projects.Count == 0)
+        {
+            StatusMessage = "Нет проектов для экспорта.";
+            return;
+        }
+
+        foreach (var vm in Projects)
+        {
+            if (vm.Mode == ScanMode.AllPlugins)
+                _reportExporter.ExportAllPluginsReport(vm.Result);
+            else
+                _reportExporter.ExportJsPluginsReport(vm.Result);
+        }
+
+        StatusMessage = $"Отчёты экспортированы для {Projects.Count} проектов.";
+    }
+
+    [RelayCommand]
+    private void Clear()
+    {
+        Projects.Clear();
+        SelectedProject = null;
+        StatusMessage = "Очищено.";
+    }
+}

@@ -1,0 +1,102 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="ReaperPluginScanner.Views.MainWindow"
+        Title="REAPER Plugin Inspector"
+        Width="1200"
+        Height="800">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="12" Spacing="12">
+            <TextBlock Text="REAPER Plugin Inspector" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+            <Separator VerticalAlignment="Stretch" Margin="12,0" />
+            <ComboBox ItemsSource="{Binding ScanModes}" SelectedItem="{Binding SelectedScanMode}" Width="160" VerticalAlignment="Center" />
+            <Button Content="Экспорт отчётов" Command="{Binding ExportReport}" Width="120" Margin="12,0,0,0" />
+            <Button Content="Очистить" Command="{Binding Clear}" Width="80" Margin="8,0,0,0" />
+        </StackPanel>
+
+        <!-- Основная область -->
+        <Grid Grid.Row="1" Margin="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Список проектов -->
+            <Border Grid.Column="0" BorderBrush="{DynamicResource ThemeBorderLowBrush}" BorderThickness="1" CornerRadius="4">
+                <StackPanel>
+                    <TextBlock Text="Проекты" FontWeight="Bold" Margin="8" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                    <Button Content="Добавить .rpp" Command="{Binding AddProject}" Margin="8" Height="32" />
+                    <ListBox ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}" Background="{DynamicResource ThemeBackgroundBrush}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ProjectName}" Margin="6" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <!-- Детали проекта -->
+            <Grid Grid.Column="1" Margin="12,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="{Binding SelectedProject.ProjectName}" FontSize="16" FontWeight="Bold" Margin="0,0,0,8" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                <TextBlock Grid.Row="0" Text="{Binding SelectedProject.ProjectPath}" FontSize="11" Margin="0,26,0,0" Foreground="{DynamicResource ThemeForegroundMediumBrush}" />
+
+                <TabControl Grid.Row="1">
+                    <TabItem Header="Основные плагины">
+                        <DataGrid ItemsSource="{Binding SelectedProject.MainPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Плагин" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="100" />
+                                <DataGridTextColumn Header="Кол-во" Binding="{Binding Count}" Width="80" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                    <TabItem Header="JS-плагины (JSFX)">
+                        <DataGrid ItemsSource="{Binding SelectedProject.JsPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Плагин" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="Кол-во" Binding="{Binding Count}" Width="80" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                    <TabItem Header="ReaPack репозитории">
+                        <DataGrid ItemsSource="{Binding SelectedProject.ReaPackRepos}" AutoGenerateColumns="False" CanUserSortColumns="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Репозиторий" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="URL index.xml" Binding="{Binding IndexUrl}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                    <TabItem Header="Action-маркеры">
+                        <DataGrid ItemsSource="{Binding SelectedProject.ActionMarkers}" AutoGenerateColumns="False" CanUserSortColumns="True">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Время" Binding="{Binding Time}" Width="100" />
+                                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </TabItem>
+                </TabControl>
+            </Grid>
+        </Grid>
+
+        <!-- Статусная панель -->
+        <Border Grid.Row="2" BorderBrush="{DynamicResource ThemeBorderLowBrush}" BorderThickness="0,1,0,0" Background="{DynamicResource ThemeBackgroundBrush}">
+            <TextBlock Text="{Binding StatusMessage}" Margin="12,6" VerticalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
+        </Border>
+    </Grid>
+</Window>

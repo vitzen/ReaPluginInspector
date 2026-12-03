@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31516.203
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReaperPluginScanner", "ReaperPluginScanner\ReaperPluginScanner.csproj", "{B3E7C1A2-4D5F-4A1E-9B3C-7D8E6F2A1B4C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B3E7C1A2-4D5F-4A1E-9B3C-7D8E6F2A1B4C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B3E7C1A2-4D5F-4A1E-9B3C-7D8E6F2A1B4C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B3E7C1A2-4D5F-4A1E-9B3C-7D8E6F2A1B4C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B3E7C1A2-4D5F-4A1E-9B3C-7D8E6F2A1B4C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A1B2C3D4-E5F6-7890-ABCD-1234567890EF}
+	EndGlobalSection
+EndGlobal

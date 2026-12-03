@@ -122,7 +122,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 var vm = new ProjectTabViewModel(result);
                 Projects.Add(vm);
                 SelectedProject = vm;
-                StatusMessage = $"Добавлен проект: {vm.ProjectName} (всего проектов: {Projects.Count})";
+                StatusMessage = $"Добавлен проект: {vm.ProjectName} (всего проектов: {Projects.Count}, плагинов: {vm.MainPluginCount}, JS: {vm.JsPluginCount}, репозиториев: {vm.RepoCount}, маркеров: {vm.MarkerCount})";
             });
         }
         catch (Exception ex)

@@ -58,13 +58,13 @@
 
                 <TabControl Grid.Row="1">
                     <TabItem Header="Основные плагины" Padding="8,4" FontSize="12" MinWidth="0">
-                        <DataGrid DataContext="{Binding}" ItemsSource="{Binding SelectedProjectMainPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">
-                            <DataGrid.Columns>
-                                <DataGridTextColumn Header="Плагин" Binding="{Binding Name}" Width="*" />
-                                <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="100" />
-                                <DataGridTextColumn Header="Кол-во" Binding="{Binding Count}" Width="80" />
-                            </DataGrid.Columns>
-                        </DataGrid>
+                        <ListBox ItemsSource="{Binding SelectedProjectMainPlugins}" DataContext="{Binding}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
                     </TabItem>
                     <TabItem Header="JS-плагины (JSFX)" Padding="8,4" FontSize="12" MinWidth="0">
                         <DataGrid DataContext="{Binding}" ItemsSource="{Binding SelectedProjectJsPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">

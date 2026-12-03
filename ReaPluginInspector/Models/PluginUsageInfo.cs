@@ -19,4 +19,5 @@ public class PluginUsageInfo
     public int Count { get; set; }
     public ObservableCollection<string> Tracks { get; } = new();
     public bool IsJs => Type.Equals("JSFX", System.StringComparison.OrdinalIgnoreCase);
+    public string TracksJoined => string.Join("\n", Tracks);
 }

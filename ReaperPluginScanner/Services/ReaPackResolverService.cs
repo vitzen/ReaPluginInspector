@@ -26,22 +26,34 @@ public sealed class ReaPackResolverService : IReaPackResolverService
         var reaperPackDir = System.IO.Path.Combine(reaperResourcePath, "ReaPack");
         var iniPath = System.IO.Path.Combine(reaperResourcePath, "reapack.ini");
 
+        System.Console.WriteLine($"[DEBUG ReaPack] Resource path: {reaperResourcePath}");
+        System.Console.WriteLine($"[DEBUG ReaPack] ReaPack dir exists: {System.IO.Directory.Exists(reaperPackDir)}");
+        System.Console.WriteLine($"[DEBUG ReaPack] reapack.ini exists: {System.IO.File.Exists(iniPath)}");
+
         // Парсинг reapack.ini
         if (System.IO.File.Exists(iniPath))
+        {
             ParseReaPackIni(iniPath);
+            System.Console.WriteLine($"[DEBUG ReaPack] Parsed {_reposByName.Count} repos from reapack.ini");
+        }
 
         // Парсинг XML-индексов
         if (System.IO.Directory.Exists(reaperPackDir))
         {
-            foreach (var xmlFile in System.IO.Directory.GetFiles(reaperPackDir, "*.xml", System.IO.SearchOption.AllDirectories))
+            var xmlFiles = System.IO.Directory.GetFiles(reaperPackDir, "*.xml", System.IO.SearchOption.AllDirectories);
+            System.Console.WriteLine($"[DEBUG ReaPack] Found {xmlFiles.Length} XML files in ReaPack dir");
+            foreach (var xmlFile in xmlFiles)
             {
                 try { ParseIndexXml(xmlFile); }
                 catch { /* пропускаем битые индексы */ }
             }
+            System.Console.WriteLine($"[DEBUG ReaPack] Total repos after XML: {_reposByName.Count}");
+            System.Console.WriteLine($"[DEBUG ReaPack] Sources: {_reposBySource.Count}, Roots: {_reposByRoot.Count}, FileNames: {_reposByFileName.Count}");
         }
 
         // Индексируем физические файлы .jsfx в папке Effects и ReaPack
         IndexJsxFiles(reaperResourcePath);
+        System.Console.WriteLine($"[DEBUG ReaPack] After JSX indexing: FileNames: {_reposByFileName.Count}, NoExt: {_reposByFileNameNoExt.Count}");
     }
 
     public IReadOnlyDictionary<string, ReaPackRepoInfo> GetAllRepos() => _reposByName;
@@ -51,35 +63,54 @@ public sealed class ReaPackResolverService : IReaPackResolverService
         if (string.IsNullOrEmpty(jsfxPath)) return null;
 
         var normalized = NormalizePath(jsfxPath);
+        System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Trying: {normalized}");
 
         // Уровень 1: точное совпадение относительного пути из <source>
         if (_reposBySource.TryGetValue(normalized, out var repo))
+        {
+            System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 1 match (exact path): {repo.Name}");
             return repo;
+        }
 
         // Уровень 2: совпадение по корневой папке репозитория (например, "Saike Tools/")
         var root = GetRootFolder(normalized);
         if (root != null && _reposByRoot.TryGetValue(root, out var repoByRoot))
+        {
+            System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 2 match (root folder {root}): {repoByRoot.Name}");
             return repoByRoot;
+        }
 
         // Уровень 3: совпадение по имени файла
         var fileName = System.IO.Path.GetFileName(normalized);
         if (fileName != null && _reposByFileName.TryGetValue(fileName, out var repoByFile))
+        {
+            System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 3 match (filename {fileName}): {repoByFile.Name}");
             return repoByFile;
+        }
 
         // Уровень 3b: совпадение по имени файла без расширения
         var fileNameNoExt = System.IO.Path.GetFileNameWithoutExtension(normalized);
         if (fileNameNoExt != null && _reposByFileNameNoExt.TryGetValue(fileNameNoExt, out var repoByFileNoExt))
+        {
+            System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 3b match (filename no ext {fileNameNoExt}): {repoByFileNoExt.Name}");
             return repoByFileNoExt;
+        }
 
         // Уровень 4: чтение URL из заголовка .jsfx файла (как в Lua-скрипте extract_url_from_file)
         var physicalPath = FindPhysicalJsxFile(normalized);
         if (physicalPath != null)
         {
+            System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Found physical file: {physicalPath}");
             var fallbackUrl = ExtractUrlFromFile(physicalPath);
             if (fallbackUrl != null)
+            {
+                System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 4 match (file header URL): {fallbackUrl}");
                 return new ReaPackRepoInfo { Name = "Указано в файле", IndexUrl = fallbackUrl };
+            }
+            System.Console.WriteLine($"[DEBUG ReaPack.Resolve] No URL found in file header");
         }
 
+        System.Console.WriteLine($"[DEBUG ReaPack.Resolve] No match found for: {normalized}");
         return null;
     }
 

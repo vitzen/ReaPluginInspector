@@ -21,7 +21,7 @@
             <TextBlock Text="REAPER Plugin Inspector" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
             <Separator VerticalAlignment="Stretch" Margin="12,0" />
             <ComboBox ItemsSource="{Binding ScanModes}" SelectedItem="{Binding SelectedScanMode}" Width="160" VerticalAlignment="Center" />
-            <Button Content="Экспорт отчётов" Command="{Binding ExportReportCommand}" Width="120" Margin="12,0,0,0" />
+            <Button Content="Экспорт отчётов" Command="{Binding ExportReportCommand}" Width="160" Margin="12,0,0,0" />
             <Button Content="Очистить" Command="{Binding ClearCommand}" Width="80" Margin="8,0,0,0" />
         </StackPanel>
 
@@ -80,7 +80,7 @@
                         <ListBox ItemsSource="{Binding SelectedProjectReaPackRepos}">
                             <ListBox.ItemTemplate>
                                 <DataTemplate>
-                                    <TextBlock Text="{Binding Name}" />
+                                    <TextBlock Text="{Binding IndexUrl}" />
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>

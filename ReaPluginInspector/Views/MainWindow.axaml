@@ -3,7 +3,6 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:ReaPluginInspector.ViewModels"
-        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
         mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
         x:Class="ReaPluginInspector.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -60,24 +59,60 @@
 
                 <TabControl Grid.Row="1">
                     <TabItem Header="Основные плагины" Padding="8,4" FontSize="12" MinWidth="0">
-                        <dg:DataGrid ItemsSource="{Binding SelectedProjectMainPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True" CanUserResizeColumns="True" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" MinHeight="150">
-                            <dg:DataGrid.Columns>
-                                <dg:DataGridTextColumn Header="Плагин" Binding="{Binding Name}" Width="*" />
-                                <dg:DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="100" />
-                                <dg:DataGridTextColumn Header="Количество" Binding="{Binding Count}" Width="80" />
-                                <dg:DataGridTextColumn Header="Дорожки" Binding="{Binding TracksJoined}" Width="*" />
-                            </dg:DataGrid.Columns>
-                        </dg:DataGrid>
+                        <ListBox ItemsSource="{Binding SelectedProjectMainPlugins}" Background="{DynamicResource ThemeBackgroundBrush}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="6,4">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="3*" />
+                                                <ColumnDefinition Width="100" />
+                                                <ColumnDefinition Width="80" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeForegroundBrush}" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Type}" Foreground="{DynamicResource ThemeForegroundBrush}" FontSize="11" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Count}" Foreground="{DynamicResource ThemeForegroundBrush}" FontSize="11" HorizontalAlignment="Right" />
+                                            <ItemsControl Grid.Column="3" ItemsSource="{Binding Tracks}" Margin="8,0,0,0">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding}" Foreground="{DynamicResource ThemeForegroundBrush}" FontSize="10" TextWrapping="Wrap" />
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Grid>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
                     </TabItem>
                     <TabItem Header="JS-плагины (JSFX)" Padding="8,4" FontSize="12" MinWidth="0">
-                        <dg:DataGrid ItemsSource="{Binding SelectedProjectJsPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True" CanUserResizeColumns="True" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" MinHeight="150">
-                            <dg:DataGrid.Columns>
-                                <dg:DataGridTextColumn Header="Плагин" Binding="{Binding Name}" Width="*" />
-                                <dg:DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="100" />
-                                <dg:DataGridTextColumn Header="Количество" Binding="{Binding Count}" Width="80" />
-                                <dg:DataGridTextColumn Header="Дорожки" Binding="{Binding TracksJoined}" Width="*" />
-                            </dg:DataGrid.Columns>
-                        </dg:DataGrid>
+                        <ListBox ItemsSource="{Binding SelectedProjectJsPlugins}" Background="{DynamicResource ThemeBackgroundBrush}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="6,4">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="3*" />
+                                                <ColumnDefinition Width="100" />
+                                                <ColumnDefinition Width="80" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeForegroundBrush}" FontWeight="Bold" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Type}" Foreground="{DynamicResource ThemeForegroundBrush}" FontSize="11" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Count}" Foreground="{DynamicResource ThemeForegroundBrush}" FontSize="11" HorizontalAlignment="Right" />
+                                            <ItemsControl Grid.Column="3" ItemsSource="{Binding Tracks}" Margin="8,0,0,0">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding}" Foreground="{DynamicResource ThemeForegroundBrush}" FontSize="10" TextWrapping="Wrap" />
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </Grid>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
                     </TabItem>
                     <TabItem Header="ReaPack репозитории" Padding="8,4" FontSize="12" MinWidth="0">
                         <ListBox ItemsSource="{Binding SelectedProjectReaPackRepos}">

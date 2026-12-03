@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia.Controls;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ReaperPluginScanner.Models;
@@ -15,6 +16,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private readonly IRppParserService _rppParser;
     private readonly IReaPackResolverService _reaperPackResolver;
     private readonly IReportExporterService _reportExporter;
+    private readonly Window _ownerWindow;
 
     [ObservableProperty]
     private ObservableCollection<ProjectTabViewModel> _projects = new();
@@ -37,11 +39,13 @@ public partial class MainWindowViewModel : ViewModelBase
     public MainWindowViewModel(
         IRppParserService rppParser,
         IReaPackResolverService reaperPackResolver,
-        IReportExporterService reportExporter)
+        IReportExporterService reportExporter,
+        Window ownerWindow)
     {
         _rppParser = rppParser;
         _reaperPackResolver = reaperPackResolver;
         _reportExporter = reportExporter;
+        _ownerWindow = ownerWindow;
     }
 
     partial void OnSelectedScanModeChanged(string value)
@@ -52,9 +56,22 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private async Task AddProject()
     {
-        // Заглушка: файловый диалог будет добавлен отдельно
-        StatusMessage = "Используйте Drag-and-Drop или программное добавление проектов.";
-        await Task.CompletedTask;
+        var dialog = new OpenFileDialog
+        {
+            Title = "Выберите REAPER проект (.rpp)",
+            AllowMultiple = false
+        };
+        dialog.Filters.Add(new FileDialogFilter
+        {
+            Name = "REAPER Project Files",
+            Extensions = { "rpp" }
+        });
+
+        var result = await dialog.ShowAsync(_ownerWindow);
+        if (result != null && result.Length > 0)
+        {
+            await ScanProjectAsync(result[0]);
+        }
     }
 
     [RelayCommand]

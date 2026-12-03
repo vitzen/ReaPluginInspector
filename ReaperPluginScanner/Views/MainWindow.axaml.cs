@@ -16,7 +16,7 @@ public partial class MainWindow : Window
         var reaPackResolver = new ReaPackResolverService() as IReaPackResolverService;
         var reportExporter = new ReportExporterService() as IReportExporterService;
 
-        DataContext = new MainWindowViewModel(rppParser, reaPackResolver, reportExporter);
+        DataContext = new MainWindowViewModel(rppParser, reaPackResolver, reportExporter, this);
 
         InitializeComponent();
 

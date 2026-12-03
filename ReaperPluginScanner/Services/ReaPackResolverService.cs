@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using ReaperPluginScanner.Models;
 using ReaperPluginScanner.Services.Interfaces;
@@ -58,6 +59,30 @@ public sealed class ReaPackResolverService : IReaPackResolverService
         if (fileName != null && _reposByFileName.TryGetValue(fileName, out var repoByFile))
             return repoByFile;
 
+        // Уровень 4: чтение URL из заголовка .jsfx файла (как в Lua-скрипте extract_url_from_file)
+        var fallbackUrl = ExtractUrlFromFile(jsfxPath);
+        if (fallbackUrl != null)
+            return new ReaPackRepoInfo { Name = "Указано в файле", IndexUrl = fallbackUrl };
+
+        return null;
+    }
+
+    private static string? ExtractUrlFromFile(string filePath)
+    {
+        try
+        {
+            if (!System.IO.File.Exists(filePath)) return null;
+            var linesRead = 0;
+            foreach (var line in System.IO.File.ReadLines(filePath))
+            {
+                linesRead++;
+                if (linesRead > 60) break;
+                var match = Regex.Match(line, @"(https?://[\w%.\-_~:/?#\[\]@!$&'()*+,;=]+)");
+                if (match.Success)
+                    return match.Value;
+            }
+        }
+        catch { /* игнорируем ошибки чтения */ }
         return null;
     }
 

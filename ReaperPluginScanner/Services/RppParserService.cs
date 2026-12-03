@@ -76,7 +76,7 @@ public sealed class RppParserService : IRppParserService
                     {
                         var name = GetQuotedString(trimmed);
                         if (name != null)
-                            AddPlugin(result, mode, pluginType, name, currentChain, currentTrackName, currentItemName);
+                            AddPlugin(result, mode, pluginType, name, name, currentChain, currentTrackName, currentItemName);
                     }
                 }
                 continue;
@@ -107,7 +107,7 @@ public sealed class RppParserService : IRppParserService
                 {
                     var name = GetQuotedString(inner);
                     if (name != null)
-                        AddPlugin(result, mode, pluginType, name, currentChain, currentTrackName, currentItemName);
+                        AddPlugin(result, mode, pluginType, name, name, currentChain, currentTrackName, currentItemName);
                     continue;
                 }
 
@@ -212,29 +212,29 @@ public sealed class RppParserService : IRppParserService
     }
 
     private static void AddPlugin(ProjectScanResult result, ScanMode mode, string pluginType,
-        string name, string? chain, string? trackName, string? itemName)
+        string name, string path, string? chain, string? trackName, string? itemName)
     {
         bool isJs = pluginType.Equals("JSFX", StringComparison.OrdinalIgnoreCase) ||
                     pluginType.Equals("JS", StringComparison.OrdinalIgnoreCase);
 
         if (isJs && mode == ScanMode.OnlyJsPlugins)
         {
-            AddJsPlugin(result, name, chain, trackName, itemName);
+            AddJsPlugin(result, name, path, chain, trackName, itemName);
             return;
         }
 
         if (!isJs && mode == ScanMode.AllPlugins)
         {
-            AddMainPlugin(result, pluginType, name, chain, trackName, itemName);
+            AddMainPlugin(result, pluginType, name, path, chain, trackName, itemName);
         }
 
         if (isJs && mode == ScanMode.AllPlugins)
         {
-            AddJsPlugin(result, name, chain, trackName, itemName);
+            AddJsPlugin(result, name, path, chain, trackName, itemName);
         }
     }
 
-    private static void AddMainPlugin(ProjectScanResult result, string type, string name,
+    private static void AddMainPlugin(ProjectScanResult result, string type, string name, string path,
         string? chain, string? trackName, string? itemName)
     {
         var trackLabel = BuildTrackLabel(chain, trackName, itemName);
@@ -248,7 +248,7 @@ public sealed class RppParserService : IRppParserService
             {
                 Name = name,
                 Type = type,
-                Path = string.Empty,
+                Path = path,
                 Count = 1
             };
             info.Tracks.Add(trackLabel);
@@ -262,7 +262,7 @@ public sealed class RppParserService : IRppParserService
         }
     }
 
-    private static void AddJsPlugin(ProjectScanResult result, string name,
+    private static void AddJsPlugin(ProjectScanResult result, string name, string path,
         string? chain, string? trackName, string? itemName)
     {
         var trackLabel = BuildTrackLabel(chain, trackName, itemName);
@@ -275,7 +275,7 @@ public sealed class RppParserService : IRppParserService
             {
                 Name = name,
                 Type = "JSFX",
-                Path = string.Empty,
+                Path = path,
                 Count = 1
             };
             info.Tracks.Add(trackLabel);

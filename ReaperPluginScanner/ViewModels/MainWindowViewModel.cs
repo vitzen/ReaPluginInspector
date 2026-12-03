@@ -26,22 +26,32 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private ProjectTabViewModel? _selectedProject;
 
-    public ObservableCollection<PluginUsageInfo>? SelectedProjectMainPlugins => SelectedProject?.MainPlugins;
-    public ObservableCollection<PluginUsageInfo>? SelectedProjectJsPlugins => SelectedProject?.JsPlugins;
-    public ObservableCollection<ReaPackRepoInfo>? SelectedProjectReaPackRepos => SelectedProject?.ReaPackRepos;
-    public ObservableCollection<ActionMarkerInfo>? SelectedProjectActionMarkers => SelectedProject?.ActionMarkers;
+    [ObservableProperty]
+    private ObservableCollection<PluginUsageInfo>? _selectedProjectMainPlugins = new();
 
-    public string? SelectedProjectName => SelectedProject?.ProjectName;
-    public string? SelectedProjectPath => SelectedProject?.ProjectPath;
+    [ObservableProperty]
+    private ObservableCollection<PluginUsageInfo>? _selectedProjectJsPlugins = new();
+
+    [ObservableProperty]
+    private ObservableCollection<ReaPackRepoInfo>? _selectedProjectReaPackRepos = new();
+
+    [ObservableProperty]
+    private ObservableCollection<ActionMarkerInfo>? _selectedProjectActionMarkers = new();
+
+    [ObservableProperty]
+    private string? _selectedProjectName;
+
+    [ObservableProperty]
+    private string? _selectedProjectPath;
 
     partial void OnSelectedProjectChanged(ProjectTabViewModel? value)
     {
-        OnPropertyChanged(nameof(SelectedProjectName));
-        OnPropertyChanged(nameof(SelectedProjectPath));
-        OnPropertyChanged(nameof(SelectedProjectMainPlugins));
-        OnPropertyChanged(nameof(SelectedProjectJsPlugins));
-        OnPropertyChanged(nameof(SelectedProjectReaPackRepos));
-        OnPropertyChanged(nameof(SelectedProjectActionMarkers));
+        SelectedProjectMainPlugins = value?.MainPlugins ?? new ObservableCollection<PluginUsageInfo>();
+        SelectedProjectJsPlugins = value?.JsPlugins ?? new ObservableCollection<PluginUsageInfo>();
+        SelectedProjectReaPackRepos = value?.ReaPackRepos ?? new ObservableCollection<ReaPackRepoInfo>();
+        SelectedProjectActionMarkers = value?.ActionMarkers ?? new ObservableCollection<ActionMarkerInfo>();
+        SelectedProjectName = value?.ProjectName;
+        SelectedProjectPath = value?.ProjectPath;
     }
 
     [ObservableProperty]

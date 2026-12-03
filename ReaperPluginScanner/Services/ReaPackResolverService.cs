@@ -277,6 +277,16 @@ public sealed class ReaPackResolverService : IReaPackResolverService
         var repo = _reposByName.GetValueOrDefault(indexName)
                    ?? new ReaPackRepoInfo { Name = indexName, IndexUrl = string.Empty };
 
+        // Извлекаем URL репозитория из первого <source> (как в Lua-скрипте)
+        if (string.IsNullOrEmpty(repo.IndexUrl))
+        {
+            var firstSourceUrl = index.Descendants("source")
+                .Select(s => s.Value?.Trim())
+                .FirstOrDefault(u => !string.IsNullOrEmpty(u) && Uri.IsWellFormedUriString(u, UriKind.Absolute));
+            if (firstSourceUrl != null)
+                repo.IndexUrl = firstSourceUrl;
+        }
+
         foreach (var source in index.Descendants("source"))
         {
             var sourceUrl = source.Value?.Trim();
@@ -304,6 +314,10 @@ public sealed class ReaPackResolverService : IReaPackResolverService
                     _reposByFileName[fileName] = repo;
             }
         }
+
+        if (!_reposByName.ContainsKey(indexName))
+            _reposByName[indexName] = repo;
+    }
 
         if (!_reposByName.ContainsKey(indexName))
             _reposByName[indexName] = repo;

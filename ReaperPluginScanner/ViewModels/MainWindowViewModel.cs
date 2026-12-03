@@ -154,7 +154,11 @@ public partial class MainWindowViewModel : ViewModelBase
             var result = await Task.Run(() => _rppParser.Parse(filePath, mode));
 
             var jsPaths = result.JsPlugins.Select(p => p.Path).Where(p => !string.IsNullOrEmpty(p));
+            System.Console.WriteLine($"[DEBUG] JS plugin paths: {string.Join(", ", jsPaths)}");
             var repos = _reaperPackResolver.ResolveAll(jsPaths).ToList();
+            System.Console.WriteLine($"[DEBUG] Found repos: {repos.Count}");
+            foreach (var repo in repos)
+                System.Console.WriteLine($"[DEBUG]   Repo: {repo.Name} -> {repo.IndexUrl}");
             foreach (var repo in repos)
             {
                 if (!result.ReaPackRepos.Any(r => r.Name.Equals(repo.Name, StringComparison.OrdinalIgnoreCase)))

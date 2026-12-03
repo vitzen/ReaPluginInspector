@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -101,8 +102,34 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private async Task AddProject()
     {
-        StatusMessage = "Добавление проекта через StorageProvider будет реализовано в следующей версии.";
-        await Task.CompletedTask;
+        try
+        {
+            var files = await _ownerWindow.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = "Выберите REAPER проект (.rpp)",
+                AllowMultiple = false,
+                FileTypeFilter = new[]
+                {
+                    new FilePickerFileType("REAPER Project Files")
+                    {
+                        Patterns = new[] { "*.rpp" }
+                    }
+                }
+            });
+
+            if (files.Count > 0)
+            {
+                var localPath = files[0].TryGetLocalPath();
+                if (localPath != null)
+                {
+                    await ScanProjectAsync(localPath);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = $"Ошибка AddProject: {ex.Message}";
+        }
     }
 
     [RelayCommand]

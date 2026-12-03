@@ -26,5 +26,6 @@ public partial class App : Application
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
+            .UseAvaloniaNative()
             .LogToTrace();
 }

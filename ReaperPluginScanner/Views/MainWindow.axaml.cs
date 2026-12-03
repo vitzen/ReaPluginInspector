@@ -35,7 +35,7 @@ public partial class MainWindow : Window
                 : System.IO.Path.Combine(home, ".config", "REAPER");
     }
 
-    private void InitializeComponent()
+private void InitializeComponent()
     {
         AvaloniaXamlLoader.Load(this);
     }

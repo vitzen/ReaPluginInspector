@@ -7,7 +7,6 @@
         Title="REAPER Plugin Inspector"
         Width="1200"
         Height="800">
-
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -57,7 +56,7 @@
                 <TextBlock Grid.Row="0" Text="{Binding SelectedProject.ProjectPath}" FontSize="11" Margin="0,26,0,0" Foreground="{DynamicResource ThemeForegroundMediumBrush}" />
 
                 <TabControl Grid.Row="1">
-                    <TabItem Header="Основные плагины">
+                    <TabItem Header="Основные плагины" Padding="8,4" FontSize="12" MinWidth="0">
                         <DataGrid ItemsSource="{Binding SelectedProject.MainPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Плагин" Binding="{Binding Name}" Width="*" />
@@ -66,7 +65,7 @@
                             </DataGrid.Columns>
                         </DataGrid>
                     </TabItem>
-                    <TabItem Header="JS-плагины (JSFX)">
+                    <TabItem Header="JS-плагины (JSFX)" Padding="8,4" FontSize="12" MinWidth="0">
                         <DataGrid ItemsSource="{Binding SelectedProject.JsPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Плагин" Binding="{Binding Name}" Width="*" />
@@ -74,7 +73,7 @@
                             </DataGrid.Columns>
                         </DataGrid>
                     </TabItem>
-                    <TabItem Header="ReaPack репозитории">
+                    <TabItem Header="ReaPack репозитории" Padding="8,4" FontSize="12" MinWidth="0">
                         <DataGrid ItemsSource="{Binding SelectedProject.ReaPackRepos}" AutoGenerateColumns="False" CanUserSortColumns="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Репозиторий" Binding="{Binding Name}" Width="*" />
@@ -82,7 +81,7 @@
                             </DataGrid.Columns>
                         </DataGrid>
                     </TabItem>
-                    <TabItem Header="Action-маркеры">
+                    <TabItem Header="Action-маркеры" Padding="8,4" FontSize="12" MinWidth="0">
                         <DataGrid ItemsSource="{Binding SelectedProject.ActionMarkers}" AutoGenerateColumns="False" CanUserSortColumns="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Время" Binding="{Binding Time}" Width="100" />

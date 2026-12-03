@@ -26,6 +26,24 @@ public partial class MainWindowViewModel : ViewModelBase
     [ObservableProperty]
     private ProjectTabViewModel? _selectedProject;
 
+    public ObservableCollection<PluginUsageInfo>? SelectedProjectMainPlugins => SelectedProject?.MainPlugins;
+    public ObservableCollection<PluginUsageInfo>? SelectedProjectJsPlugins => SelectedProject?.JsPlugins;
+    public ObservableCollection<ReaPackRepoInfo>? SelectedProjectReaPackRepos => SelectedProject?.ReaPackRepos;
+    public ObservableCollection<ActionMarkerInfo>? SelectedProjectActionMarkers => SelectedProject?.ActionMarkers;
+
+    public string? SelectedProjectName => SelectedProject?.ProjectName;
+    public string? SelectedProjectPath => SelectedProject?.ProjectPath;
+
+    partial void OnSelectedProjectChanged(ProjectTabViewModel? value)
+    {
+        OnPropertyChanged(nameof(SelectedProjectName));
+        OnPropertyChanged(nameof(SelectedProjectPath));
+        OnPropertyChanged(nameof(SelectedProjectMainPlugins));
+        OnPropertyChanged(nameof(SelectedProjectJsPlugins));
+        OnPropertyChanged(nameof(SelectedProjectReaPackRepos));
+        OnPropertyChanged(nameof(SelectedProjectActionMarkers));
+    }
+
     [ObservableProperty]
     private List<string> _scanModes = new() { "Все плагины", "Только JS" };
 

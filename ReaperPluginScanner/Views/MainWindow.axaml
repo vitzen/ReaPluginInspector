@@ -52,12 +52,12 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Text="{Binding SelectedProject.ProjectName}" FontSize="16" FontWeight="Bold" Margin="0,0,0,8" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                <TextBlock Grid.Row="0" Text="{Binding SelectedProject.ProjectPath}" FontSize="11" Margin="0,26,0,0" Foreground="{DynamicResource ThemeForegroundMediumBrush}" />
+                <TextBlock Grid.Row="0" Text="{Binding SelectedProjectName}" FontSize="16" FontWeight="Bold" Margin="0,0,0,8" Foreground="{DynamicResource ThemeForegroundBrush}" />
+                <TextBlock Grid.Row="0" Text="{Binding SelectedProjectPath}" FontSize="11" Margin="0,26,0,0" Foreground="{DynamicResource ThemeForegroundMediumBrush}" />
 
                 <TabControl Grid.Row="1">
                     <TabItem Header="Основные плагины" Padding="8,4" FontSize="12" MinWidth="0">
-                        <DataGrid ItemsSource="{Binding SelectedProject.MainPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">
+                        <DataGrid ItemsSource="{Binding SelectedProjectMainPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Плагин" Binding="{Binding Name}" Width="*" />
                                 <DataGridTextColumn Header="Тип" Binding="{Binding Type}" Width="100" />
@@ -66,7 +66,7 @@
                         </DataGrid>
                     </TabItem>
                     <TabItem Header="JS-плагины (JSFX)" Padding="8,4" FontSize="12" MinWidth="0">
-                        <DataGrid ItemsSource="{Binding SelectedProject.JsPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">
+                        <DataGrid ItemsSource="{Binding SelectedProjectJsPlugins}" AutoGenerateColumns="False" CanUserSortColumns="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Плагин" Binding="{Binding Name}" Width="*" />
                                 <DataGridTextColumn Header="Кол-во" Binding="{Binding Count}" Width="80" />
@@ -74,7 +74,7 @@
                         </DataGrid>
                     </TabItem>
                     <TabItem Header="ReaPack репозитории" Padding="8,4" FontSize="12" MinWidth="0">
-                        <DataGrid ItemsSource="{Binding SelectedProject.ReaPackRepos}" AutoGenerateColumns="False" CanUserSortColumns="True">
+                        <DataGrid ItemsSource="{Binding SelectedProjectReaPackRepos}" AutoGenerateColumns="False" CanUserSortColumns="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Репозиторий" Binding="{Binding Name}" Width="*" />
                                 <DataGridTextColumn Header="URL index.xml" Binding="{Binding IndexUrl}" Width="*" />
@@ -82,7 +82,7 @@
                         </DataGrid>
                     </TabItem>
                     <TabItem Header="Action-маркеры" Padding="8,4" FontSize="12" MinWidth="0">
-                        <DataGrid ItemsSource="{Binding SelectedProject.ActionMarkers}" AutoGenerateColumns="False" CanUserSortColumns="True">
+                        <DataGrid ItemsSource="{Binding SelectedProjectActionMarkers}" AutoGenerateColumns="False" CanUserSortColumns="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Время" Binding="{Binding Time}" Width="100" />
                                 <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*" />

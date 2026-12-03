@@ -17,16 +17,12 @@ public partial class MainWindow : Window
         var reaPackResolver = new ReaPackResolverService() as IReaPackResolverService;
         var reportExporter = new ReportExporterService() as IReportExporterService;
 
-        // Инициализируем ReaPack резолвер с путем к ресурсам REAPER
         var reaperResourcePath = GetReaperResourcePath();
         reaPackResolver.Initialize(reaperResourcePath);
 
         DataContext = new MainWindowViewModel(rppParser, reaPackResolver, reportExporter, this);
 
         InitializeComponent();
-
-        // Drag-and-Drop файлов .rpp
-        this.AddHandler(DragDrop.DropEvent, OnDrop);
     }
 
     private static string GetReaperResourcePath()
@@ -42,23 +38,5 @@ public partial class MainWindow : Window
     private void InitializeComponent()
     {
         AvaloniaXamlLoader.Load(this);
-    }
-
-    private void OnDrop(object? sender, DragEventArgs e)
-    {
-        if (e.Data.Contains(DataFormats.FileNames))
-        {
-            var files = e.Data.Get(DataFormats.FileNames) as string[] ?? Array.Empty<string>();
-            var viewModel = DataContext as MainWindowViewModel;
-            if (viewModel == null) return;
-
-            foreach (var file in files)
-            {
-                if (file.EndsWith(".rpp", StringComparison.OrdinalIgnoreCase))
-                {
-                    _ = viewModel.ScanProjectAsync(file);
-                }
-            }
-        }
     }
 }

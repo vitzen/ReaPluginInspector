@@ -101,32 +101,8 @@ public partial class MainWindowViewModel : ViewModelBase
     [RelayCommand]
     private async Task AddProject()
     {
-        try
-        {
-            StatusMessage = "Открытие диалога выбора файла...";
-            var dialog = new OpenFileDialog
-            {
-                Title = "Выберите REAPER проект (.rpp)",
-                AllowMultiple = false
-            };
-            dialog.Filters.Add(new FileDialogFilter
-            {
-                Name = "REAPER Project Files",
-                Extensions = { "rpp" }
-            });
-
-            var result = await dialog.ShowAsync(_ownerWindow);
-            StatusMessage = $"Диалог вернул: {(result == null ? "null" : result.Length + " файлов")}";
-
-            if (result != null && result.Length > 0)
-            {
-                await ScanProjectAsync(result[0]);
-            }
-        }
-        catch (Exception ex)
-        {
-            StatusMessage = $"Ошибка AddProject: {ex.Message}";
-        }
+        StatusMessage = "Добавление проекта через StorageProvider будет реализовано в следующей версии.";
+        await Task.CompletedTask;
     }
 
     [RelayCommand]

@@ -13,16 +13,15 @@ public partial class App : Application
     }
 
     public override void OnFrameworkInitializationCompleted()
+    {
+        if (ApplicationLifetime is ClassicDesktopStyleApplicationLifetime desktop)
         {
-            base.OnFrameworkInitializationCompleted();
-
-            if (ApplicationLifetime is ClassicDesktopStyleApplicationLifetime desktop)
-            {
-                desktop.MainWindow = new MainWindow();
-                desktop.MainWindow.Show();
-                desktop.MainWindow.Activate();
-            }
+            desktop.MainWindow = new MainWindow();
+            desktop.MainWindow.Show();
+            desktop.MainWindow.Activate();
         }
+        base.OnFrameworkInitializationCompleted();
+    }
 
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()

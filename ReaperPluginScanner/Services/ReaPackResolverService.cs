@@ -277,35 +277,67 @@ public sealed class ReaPackResolverService : IReaPackResolverService
         var repo = _reposByName.GetValueOrDefault(indexName)
                    ?? new ReaPackRepoInfo { Name = indexName, IndexUrl = string.Empty };
 
-        foreach (var source in index.Elements("source"))
+        foreach (var source in index.Descendants("source"))
         {
-            var sourceName = source.Attribute("name")?.Value;
-            if (sourceName == null) continue;
-
-            // Извлекаем URL из текстового содержимого <source> (как в Lua-скрипте)
             var sourceUrl = source.Value?.Trim();
-            if (!string.IsNullOrEmpty(sourceUrl) && Uri.IsWellFormedUriString(sourceUrl, UriKind.Absolute))
+            if (string.IsNullOrEmpty(sourceUrl) || !Uri.IsWellFormedUriString(sourceUrl, UriKind.Absolute))
+                continue;
+
+            // Извлекаем относительный путь из URL (как в Lua-скрипте)
+            // Пример URL: https://github.com/JoepVanlier/JSFX/raw/abc123/Abyss/saike_abyss.jsfx
+            // Относительный путь: Abyss/saike_abyss.jsfx
+            var relPath = ExtractRelativePathFromUrl(sourceUrl);
+            if (relPath != null)
             {
-                repo.IndexUrl = sourceUrl;
+                var normalized = NormalizePath(relPath);
+                repo.Sources.Add(normalized);
+
+                if (!_reposBySource.ContainsKey(normalized))
+                    _reposBySource[normalized] = repo;
+
+                var root = GetRootFolder(normalized);
+                if (root != null && !_reposByRoot.ContainsKey(root))
+                    _reposByRoot[root] = repo;
+
+                var fileName = System.IO.Path.GetFileName(normalized);
+                if (fileName != null && !_reposByFileName.ContainsKey(fileName))
+                    _reposByFileName[fileName] = repo;
             }
-
-            var normalized = NormalizePath(sourceName);
-            repo.Sources.Add(normalized);
-
-            if (!_reposBySource.ContainsKey(normalized))
-                _reposBySource[normalized] = repo;
-
-            var root = GetRootFolder(normalized);
-            if (root != null && !_reposByRoot.ContainsKey(root))
-                _reposByRoot[root] = repo;
-
-            var fileName = System.IO.Path.GetFileName(normalized);
-            if (fileName != null && !_reposByFileName.ContainsKey(fileName))
-                _reposByFileName[fileName] = repo;
         }
 
         if (!_reposByName.ContainsKey(indexName))
             _reposByName[indexName] = repo;
+    }
+
+    private static string? ExtractRelativePathFromUrl(string url)
+    {
+        try
+        {
+            var uri = new Uri(url);
+            var path = uri.AbsolutePath;
+            if (path.StartsWith("/"))
+                path = path.Substring(1);
+            var parts = path.Split('/');
+            // Ищем raw/ сегмент и берём всё после него
+            for (var i = 0; i < parts.Length - 1; i++)
+            {
+                if (parts[i].Equals("raw", StringComparison.OrdinalIgnoreCase) ||
+                    parts[i].Equals("blob", StringComparison.OrdinalIgnoreCase))
+                {
+                    var rel = string.Join("/", parts, i + 2, parts.Length - i - 2);
+                    if (!string.IsNullOrEmpty(rel))
+                        return rel;
+                }
+            }
+            // Fallback: берём последние 2 сегмента (папка/файл)
+            if (parts.Length >= 3)
+                return string.Join("/", parts, parts.Length - 2, 2);
+            return path;
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     private static string NormalizePath(string path)

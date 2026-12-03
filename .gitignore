@@ -95,3 +95,6 @@ publish/
 
 # Local project log (not for GitHub)
 PROJECT.md
+
+# Reference data (local reference files, not for public repo)
+references/

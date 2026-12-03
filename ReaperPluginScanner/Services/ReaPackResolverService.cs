@@ -72,11 +72,24 @@ public sealed class ReaPackResolverService : IReaPackResolverService
             return repo;
         }
 
-        // Уровень 2: совпадение по корневой папке репозитория (например, "Saike Tools/")
+        // Уровень 2: совпадение по первому сегменту пути (папке плагина) к имени репозитория
+        // Например: "Tukan/LA-2KAN S2 (Tukan)" → "Tukan" → репозиторий "Tukan"
+        var firstSlash = normalized.IndexOf('/');
+        if (firstSlash > 0)
+        {
+            var rootFolder = normalized.Substring(0, firstSlash + 1);
+            if (_reposByName.TryGetValue(rootFolder.TrimEnd('/'), out var repoByRootName))
+            {
+                System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 2 match (root folder name {rootFolder}): {repoByRootName.Name}");
+                return repoByRootName;
+            }
+        }
+
+        // Уровень 2 (стары): совпадение по корневой папке репозитория (например, "Saike Tools/")
         var root = GetRootFolder(normalized);
         if (root != null && _reposByRoot.TryGetValue(root, out var repoByRoot))
         {
-            System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 2 match (root folder {root}): {repoByRoot.Name}");
+            System.Console.WriteLine($"[DEBUG ReaPack.Resolve] Level 2b match (root folder {root}): {repoByRoot.Name}");
             return repoByRoot;
         }
 

@@ -77,6 +77,16 @@ public sealed class RppParserService : IRppParserService
                         var name = GetQuotedString(trimmed);
                         if (name != null)
                             AddPlugin(result, mode, pluginType, name, name, currentChain, currentTrackName, currentItemName);
+                        else
+                        {
+                            // For unquoted paths like "JS loser/TimeDelayer """, extract unquoted path
+                            // trimmed starts with "<JS ..." so skip both '<' and tagName
+                            var afterTag = trimmed.Substring(1 + tagName.Length).Trim();
+                            var spaceIndex = afterTag.IndexOf(' ');
+                            var unquotedPath = spaceIndex >= 0 ? afterTag.Substring(0, spaceIndex).Trim() : afterTag.Trim();
+                            if (!string.IsNullOrEmpty(unquotedPath))
+                                AddPlugin(result, mode, pluginType, unquotedPath, unquotedPath, currentChain, currentTrackName, currentItemName);
+                        }
                     }
                 }
                 continue;
@@ -108,6 +118,15 @@ public sealed class RppParserService : IRppParserService
                     var name = GetQuotedString(inner);
                     if (name != null)
                         AddPlugin(result, mode, pluginType, name, name, currentChain, currentTrackName, currentItemName);
+                    else
+                    {
+                        // For JS tags without quotes like "JS loser/TimeDelayer """, extract unquoted path
+                        var rest = inner.Substring(firstWord.Length).Trim();
+                        var spaceIndex = rest.IndexOf(' ');
+                        var unquotedPath = spaceIndex >= 0 ? rest.Substring(0, spaceIndex).Trim() : rest.Trim();
+                        if (!string.IsNullOrEmpty(unquotedPath))
+                            AddPlugin(result, mode, pluginType, unquotedPath, unquotedPath, currentChain, currentTrackName, currentItemName);
+                    }
                     continue;
                 }
 

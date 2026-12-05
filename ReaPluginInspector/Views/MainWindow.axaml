@@ -3,6 +3,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:ReaPluginInspector.ViewModels"
+        xmlns:controls="using:Avalonia.Controls"
         mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
         x:Class="ReaPluginInspector.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -65,80 +66,64 @@
 
                 <TabControl Grid.Row="1">
                     <TabItem Header="Main Plugins" Padding="8,4" FontSize="12" MinWidth="0">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
-                            </Grid.RowDefinitions>
-                            <Grid Grid.Row="0" Background="{DynamicResource ThemeControlMidBrush}" Margin="0,0,0,2">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="3*" />
-                                    <ColumnDefinition Width="100" />
-                                    <ColumnDefinition Width="80" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="Plugin" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="1" Text="Type" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="2" Text="Count" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="3" Text="Tracks" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                            </Grid>
-                            <ListBox Grid.Row="1" ItemsSource="{Binding SelectedProjectMainPlugins}" Background="{DynamicResource ThemeBackgroundBrush}" BorderThickness="0">
-                                <ListBox.ItemTemplate>
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding SelectedProjectMainPlugins}" Background="{DynamicResource ThemeBackgroundBrush}" BorderThickness="1" BorderBrush="#FF606060" Padding="0">
+                                <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Grid Margin="0,2">
+                                        <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="3*" />
                                                 <ColumnDefinition Width="100" />
                                                 <ColumnDefinition Width="80" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeForegroundBrush}" TextTrimming="CharacterEllipsis" Margin="6,4" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="1" Text="{Binding Type}" Foreground="{DynamicResource ThemeForegroundBrush}" Margin="6,4" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="2" Text="{Binding Count}" Foreground="{DynamicResource ThemeForegroundBrush}" Margin="6,4" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="3" Text="{Binding TracksJoined}" Foreground="{DynamicResource ThemeForegroundBrush}" Margin="6,4" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                            <Border Grid.Column="0" BorderBrush="#FF606060" BorderThickness="1" Padding="6,4">
+                                                <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ThemeForegroundBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                            </Border>
+                                            <Border Grid.Column="1" BorderBrush="#FF606060" BorderThickness="1" Padding="6,4">
+                                                <TextBlock Text="{Binding Type}" Foreground="{DynamicResource ThemeForegroundBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <Border Grid.Column="2" BorderBrush="#FF606060" BorderThickness="1" Padding="6,4">
+                                                <TextBlock Text="{Binding Count}" Foreground="{DynamicResource ThemeForegroundBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <Border Grid.Column="3" BorderBrush="#FF606060" BorderThickness="1" Padding="6,4">
+                                                <TextBlock Text="{Binding TracksJoined}" Foreground="{DynamicResource ThemeForegroundBrush}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                            </Border>
                                         </Grid>
                                     </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
-                        </Grid>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
                     </TabItem>
                     <TabItem Header="JS Plugins (JSFX)" Padding="8,4" FontSize="12" MinWidth="0">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="*" />
-                            </Grid.RowDefinitions>
-                            <Grid Grid.Row="0" Background="{DynamicResource ThemeControlMidBrush}" Margin="0,0,0,2">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="3*" />
-                                    <ColumnDefinition Width="100" />
-                                    <ColumnDefinition Width="80" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="Plugin" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="1" Text="Type" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="2" Text="Count" FontWeight="Bold" Margin="6,4" HorizontalAlignment="Center" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                                <TextBlock Grid.Column="3" Text="Tracks" FontWeight="Bold" Margin="6,4" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                            </Grid>
-                            <ListBox Grid.Row="1" ItemsSource="{Binding SelectedProjectJsPlugins}" Background="{DynamicResource ThemeBackgroundBrush}" BorderThickness="0">
-                                <ListBox.ItemTemplate>
+                        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl ItemsSource="{Binding SelectedProjectJsPlugins}" Background="{DynamicResource ThemeBackgroundBrush}" BorderThickness="1" BorderBrush="#FF606060" Padding="0">
+                                <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Grid Margin="0,2">
+                                        <Grid>
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="3*" />
                                                 <ColumnDefinition Width="100" />
                                                 <ColumnDefinition Width="80" />
                                                 <ColumnDefinition Width="*" />
                                             </Grid.ColumnDefinitions>
-                                            <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="{DynamicResource ThemeForegroundBrush}" TextTrimming="CharacterEllipsis" Margin="6,4" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="1" Text="{Binding Type}" Foreground="{DynamicResource ThemeForegroundBrush}" Margin="6,4" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="2" Text="{Binding Count}" Foreground="{DynamicResource ThemeForegroundBrush}" Margin="6,4" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                            <TextBlock Grid.Column="3" Text="{Binding TracksJoined}" Foreground="{DynamicResource ThemeForegroundBrush}" Margin="6,4" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                            <Border Grid.Column="0" BorderBrush="#FF606060" BorderThickness="1" Padding="6,4">
+                                                <TextBlock Text="{Binding Name}" Foreground="{DynamicResource ThemeForegroundBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                            </Border>
+                                            <Border Grid.Column="1" BorderBrush="#FF606060" BorderThickness="1" Padding="6,4">
+                                                <TextBlock Text="{Binding Type}" Foreground="{DynamicResource ThemeForegroundBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <Border Grid.Column="2" BorderBrush="#FF606060" BorderThickness="1" Padding="6,4">
+                                                <TextBlock Text="{Binding Count}" Foreground="{DynamicResource ThemeForegroundBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <Border Grid.Column="3" BorderBrush="#FF606060" BorderThickness="1" Padding="6,4">
+                                                <TextBlock Text="{Binding TracksJoined}" Foreground="{DynamicResource ThemeForegroundBrush}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                            </Border>
                                         </Grid>
                                     </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
-                        </Grid>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
                     </TabItem>
                     <TabItem Header="ReaPack Repositories" Padding="8,4" FontSize="12" MinWidth="0">
                         <ListBox ItemsSource="{Binding SelectedProjectReaPackRepos}">

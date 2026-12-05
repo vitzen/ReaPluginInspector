@@ -21,8 +21,8 @@
             <TextBlock Text="REAPER Plugin Inspector" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
             <Separator VerticalAlignment="Stretch" Margin="12,0" />
             <ComboBox ItemsSource="{Binding ScanModes}" SelectedItem="{Binding SelectedScanMode}" Width="160" VerticalAlignment="Center" />
-            <Button Content="Export Reports" Command="{Binding ExportReportCommand}" Width="160" Margin="12,0,0,0" />
-            <Button Content="Clear" Command="{Binding ClearCommand}" Width="80" Margin="8,0,0,0" />
+            <Button Content="Export Reports" Command="{Binding ExportReportCommand}" Width="160" Margin="12,0,0,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+            <Button Content="Clear" Command="{Binding ClearCommand}" Width="80" Margin="8,0,0,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
         </StackPanel>
 
         <!-- Main area -->
@@ -36,7 +36,7 @@
             <Border Grid.Column="0" BorderBrush="{DynamicResource ThemeBorderLowBrush}" BorderThickness="1" CornerRadius="4">
                 <StackPanel>
                     <TextBlock Text="Projects" FontWeight="Bold" Margin="8" Foreground="{DynamicResource ThemeForegroundBrush}" />
-                    <Button Content="Add .rpp" Command="{Binding AddProjectCommand}" Margin="8" Height="32" />
+                    <Button Content="Add .rpp" Command="{Binding AddProjectCommand}" Margin="8" Height="32" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
                     <ListBox ItemsSource="{Binding Projects}" SelectedItem="{Binding SelectedProject}" Background="{DynamicResource ThemeBackgroundBrush}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>

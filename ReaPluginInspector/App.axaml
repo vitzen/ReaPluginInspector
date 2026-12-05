@@ -1,8 +1,8 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:f="clr-namespace:Avalonia.Themes.Fluent;assembly=Avalonia.Themes.Fluent"
+             xmlns:s="clr-namespace:Avalonia.Themes.Simple;assembly=Avalonia.Themes.Simple"
              x:Class="ReaPluginInspector.App">
     <Application.Styles>
-        <f:FluentTheme />
+        <s:SimpleTheme />
     </Application.Styles>
 </Application>

@@ -20,7 +20,13 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="12" Spacing="12">
             <TextBlock Text="REAPER Plugin Inspector" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
             <Separator VerticalAlignment="Stretch" Margin="12,0" />
-            <ComboBox ItemsSource="{Binding ScanModes}" SelectedItem="{Binding SelectedScanMode}" Width="160" VerticalAlignment="Center" />
+            <ComboBox ItemsSource="{Binding ScanModes}" SelectedItem="{Binding SelectedScanMode}" Width="160" VerticalAlignment="Center">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" VerticalAlignment="Center" Margin="4,2" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
             <Button Content="Export Reports" Command="{Binding ExportReportCommand}" Width="160" Margin="12,0,0,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
             <Button Content="Clear" Command="{Binding ClearCommand}" Width="80" Margin="8,0,0,0" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
         </StackPanel>
